@@ -11,6 +11,15 @@ os.environ.setdefault("WHISPER_MODEL_SIZE", "tiny")
 os.environ.setdefault("FASTEMBED_CACHE_PATH", "/tmp/hf_cache")
 os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
 
+# ZeroGPU Spaces require importing `spaces` before ML libraries & decorating a Gradio handler
+try:
+    import spaces  # type: ignore
+
+    _GPU = spaces.GPU
+except Exception:
+    def _GPU(fn=None, **kwargs):
+        return fn if fn is not None else (lambda f: f)
+
 import gradio as gr
 import uvicorn
 
@@ -28,6 +37,7 @@ def _status_summary() -> str:
     )
 
 
+@_GPU
 def _search_refs(query: str, crop: str, lang: str) -> str:
     crop_arg = None if crop == "All" else crop
     hits = rag_service.search(query=query or "leaf spots", crop=crop_arg, top_k=3, lang=lang)
