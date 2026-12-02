@@ -304,8 +304,10 @@ def get_media(filename: str):
     return FileResponse(target)
 
 
-# Serve compiled CropDesk web frontend if available
-if settings.static_dir.exists() and (settings.static_dir / "index.html").exists():
+import os
+
+# Serve compiled CropDesk web frontend if available (disable when mounted under Gradio Space at `/`)
+if os.getenv("CROPDESK_SERVE_STATIC", "1") == "1" and settings.static_dir.exists() and (settings.static_dir / "index.html").exists():
     assets_dir = settings.static_dir / "assets"
     if assets_dir.exists():
         app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
