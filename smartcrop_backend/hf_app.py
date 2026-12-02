@@ -2,7 +2,9 @@
 
 import os
 
-# Ensure writable temp storage and disable static `/` SPA catch-all so Gradio serves `/`
+# Ensure writable temp storage, disable Gradio Node SSR (avoids port 7860 bind collision),
+# and disable static `/` SPA catch-all so Gradio serves `/` cleanly
+os.environ["GRADIO_SSR_MODE"] = "false"
 os.environ.setdefault("CROPDESK_DATA_DIR", "/tmp/cropdesk_data")
 os.environ.setdefault("CROPDESK_SERVE_STATIC", "0")
 os.environ.setdefault("WHISPER_MODEL_SIZE", "tiny")
@@ -60,9 +62,9 @@ with gr.Blocks(title="CropDesk Backend API") as demo:
     btn.click(_search_refs, inputs=[q_in, crop_in, lang_in], outputs=out_box)
 
 
-# Mount Gradio UI at `/`; FastAPI `/health`, `/docs`, `/api/...` routes match before `/`
-app = gr.mount_gradio_app(cropdesk_fastapi, demo, path="/")
+# Mount Gradio UI at `/`; ssr_mode=False prevents Gradio Node proxy from binding port 7860
+app = gr.mount_gradio_app(cropdesk_fastapi, demo, path="/", ssr_mode=False)
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", "7860"))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    port = int(os.getenv("PORT", os.getenv("GRADIO_SERVER_PORT", "7860")))
+    uvicorn.run(app, host="0.0.0.0", port=port, reload=False)
