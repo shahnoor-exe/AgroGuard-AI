@@ -1,4 +1,4 @@
-# AgroGuard AI — Smart Agriculture Platform
+# CropDesk — Smart Agriculture & Advisory Platform
 
 <p align="center">
   <strong>🌾 AI-Powered Smart Farming System by CoderPirates</strong><br>
@@ -9,7 +9,7 @@
 
 ## 📋 Project Overview
 
-AgroGuard AI is a **complete production-ready full-stack smart farming platform** built for Indian farmers.
+CropDesk is a **complete production-ready full-stack smart farming platform** built for Indian farmers.
 It combines AI/ML, IoT sensor monitoring, and direct integration with **5 Indian government agricultural portals** — all accessible in **5 regional languages** from a beautiful Flutter mobile app.
 
 | Layer | Technology | Status |
@@ -74,7 +74,7 @@ Language toggle is in the app bar on every screen. Powered by a global `AppLang`
 ## 📦 Project Structure
 
 ```
-AgroGuard-AI/
+CropDesk/
 │
 ├── smartcrop_backend/                  # Flask REST API Server
 │   ├── app.py                          # Main WSGI application
@@ -395,8 +395,8 @@ CMD ["python", "app.py"]
 ```
 
 ```bash
-docker build -t agroguard-backend .
-docker run -p 5000:5000 agroguard-backend
+docker build -t cropdesk-backend .
+docker run -p 5000:5000 cropdesk-backend
 ```
 
 ---
@@ -405,10 +405,10 @@ docker run -p 5000:5000 agroguard-backend
 
 ```bash
 # Heroku
-heroku create agroguard-api && git push heroku main
+heroku create cropdesk-api && git push heroku main
 
 # Google Cloud Run
-gcloud run deploy agroguard-api --source .
+gcloud run deploy cropdesk-api --source .
 
 # Flutter Web
 flutter build web --release
@@ -467,7 +467,7 @@ flutter build ios --release
 
 ## 📜 License
 
-© 2025–2026 AgroGuard AI by CoderPirates. All rights reserved.
+© 2025–2026 CropDesk. All rights reserved.
 
 ---
 

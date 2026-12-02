@@ -1,4 +1,4 @@
-# AgroGuard AI - Flutter Mobile App
+# CropDesk - Flutter Mobile App
 A beautiful, production-ready Flutter mobile application for smart agriculture powered by AI and IoT sensors.
 
 ## Features

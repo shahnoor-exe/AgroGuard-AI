@@ -1,4 +1,4 @@
-# 🌾 AgroGuard AI - Software Stack & Machine Learning Models (Part 2)
+# 🌾 CropDesk - Software Stack & Machine Learning Models (Part 2)
 
 **Version:** 1.0.0  
 **Date:** February 20, 2026
@@ -410,7 +410,7 @@ Stats:  getStatistics()
     Response: 200 OK
     {
         "status": "healthy",
-        "service": "AgroGuard AI Backend",
+        "service": "CropDesk Backend",
         "timestamp": "2026-02-20T10:30:00Z"
     }
 

@@ -1,10 +1,10 @@
-# AgroGuard AI - Advanced Disease Detection System
+# CropDesk - Advanced Disease Detection System
 
 ## Image Analysis & Disease Detection Documentation
 
 ### Overview
 
-The AgroGuard AI Disease Guard feature provides **advanced image analysis** and **intelligent disease detection** using plant leaf images. The system analyzes leaf images and compares them against a comprehensive disease database to identify diseases and provide detailed treatment recommendations.
+The CropDesk Disease Guard feature provides **advanced image analysis** and **intelligent disease detection** using plant leaf images. The system analyzes leaf images and compares them against a comprehensive disease database to identify diseases and provide detailed treatment recommendations.
 
 ---
 

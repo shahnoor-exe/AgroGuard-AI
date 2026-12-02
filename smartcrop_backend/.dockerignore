@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.db
+media/
+qdrant_data/
+uploads/
+venv/
+.env

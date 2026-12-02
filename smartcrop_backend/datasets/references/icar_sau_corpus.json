@@ -1,0 +1,395 @@
+[
+  {
+    "doc_id": "ICAR-IIHR-TOM-01",
+    "title": "ICAR-IIHR Package of Practices for Tomato — Fungal Leaf Spots & Blights",
+    "source_org": "ICAR-IIHR Bengaluru & UAS Bengaluru",
+    "crop": "Tomato",
+    "disease_or_issue": "Early Blight",
+    "pathogen_or_factor": "Alternaria solani (Fungal)",
+    "growth_stages": ["Vegetative", "Flowering", "Early Fruiting", "Fruiting"],
+    "favorable_weather": ["heavy rainfall", "high humidity", "warm wet weather", "dew", "splashing rain"],
+    "symptoms": [
+      "Yellow-brown to dark brown circular spots on older/lower leaves",
+      "Concentric target-board rings inside brown lesions",
+      "Yellow chlorotic halo surrounding brown spots",
+      "Premature defoliation starting from lower canopy"
+    ],
+    "cultural_controls": [
+      "Remove and destroy heavily infected lower leaves away from the field",
+      "Avoid overhead irrigation; irrigate at the root zone and ensure proper drainage after heavy rain",
+      "Maintain adequate plant spacing and staking for canopy airflow",
+      "Follow 2-3 year crop rotation with non-solanaceous crops"
+    ],
+    "approved_chemicals_and_doses": [
+      "Mancozeb 75% WP @ 2.5 g/litre of water",
+      "Chlorothalonil 75% WP @ 2.0 g/litre of water",
+      "Azoxystrobin 23% SC @ 1.0 ml/litre of water (if severe, at 10-14 day interval)"
+    ],
+    "ppe_instructions": "Wear long-sleeved clothing, chemical-resistant gloves, protective goggles, and a face mask during mixing and spraying. Spray during calm morning/evening hours; do not eat, drink, or smoke while handling.",
+    "waiting_period_phi": "7 days minimum pre-harvest interval (PHI) for Mancozeb / Chlorothalonil; 3-5 days for Azoxystrobin before picking tomatoes.",
+    "section_or_page": "Section 4.2, Tomato Disease Management, pp. 18-20",
+    "verbatim_quote": "Alternaria solani causes dark brown spots with concentric rings and yellow halos on older leaves especially following heavy rain or high humidity; manage via sanitation, drainage, and Mancozeb 75% WP @ 2.5 g/L observing a 7-day PHI with full PPE."
+  },
+  {
+    "doc_id": "ICAR-IIHR-TOM-02",
+    "title": "ICAR-IIHR Package of Practices for Tomato — Fungal Leaf Spots & Blights",
+    "source_org": "ICAR-IIHR Bengaluru & UAS Bengaluru",
+    "crop": "Tomato",
+    "disease_or_issue": "Late Blight",
+    "pathogen_or_factor": "Phytophthora infestans (Oomycete)",
+    "growth_stages": ["Vegetative", "Flowering", "Early Fruiting", "Fruiting"],
+    "favorable_weather": ["heavy rainfall", "cool wet weather", "prolonged leaf wetness", "cloudy humid weather"],
+    "symptoms": [
+      "Irregular water-soaked pale green to brownish-black lesions on leaves and stems",
+      "White cottony/downy fungal growth on the underside of leaves in humid mornings",
+      "Rapid browning, collapse, and foul-smelling rot of foliage and fruits"
+    ],
+    "cultural_controls": [
+      "Provide immediate field drainage to eliminate standing rainwater",
+      "Prune lower leaves touching wet soil and stake plants upright",
+      "Destroy severely blighted plant debris by deep burial away from fields"
+    ],
+    "approved_chemicals_and_doses": [
+      "Copper Oxychloride 50% WP @ 3.0 g/litre of water",
+      "Cymoxanil 8% + Mancozeb 64% WP @ 2.5 g/litre of water",
+      "Dimethomorph 50% WP @ 1.0 g/litre + Mancozeb 75% WP @ 2.0 g/litre"
+    ],
+    "ppe_instructions": "Wear waterproof gloves, respirator/N95 mask, eye shield, and protective apron. Wash hands and exposed skin thoroughly with soap after spraying.",
+    "waiting_period_phi": "7 to 10 days pre-harvest interval (PHI) before harvesting tomato fruits.",
+    "section_or_page": "Section 4.3, Late Blight Emergency Protocol, pp. 21-22",
+    "verbatim_quote": "Water-soaked brownish lesions with whitish underside growth during cool, wet, post-rain periods indicate Phytophthora infestans; drain excess water and spray Cymoxanil + Mancozeb @ 2.5 g/L or Copper Oxychloride @ 3 g/L with 7-10 day PHI."
+  },
+  {
+    "doc_id": "ICAR-IIHR-TOM-03",
+    "title": "ICAR-IIHR & UHS Bagalkot Tomato IPM Bulletin",
+    "source_org": "ICAR-IIHR Bengaluru & UHS Bagalkot",
+    "crop": "Tomato",
+    "disease_or_issue": "Bacterial Leaf Spot",
+    "pathogen_or_factor": "Xanthomonas campestris pv. vesicatoria (Bacterial)",
+    "growth_stages": ["Seedling", "Vegetative", "Flowering", "Early Fruiting"],
+    "favorable_weather": ["heavy rainfall", "wind-driven rain", "warm humid weather"],
+    "symptoms": [
+      "Small water-soaked circular to angular spots turning yellow-brown to dark brown",
+      "Yellow halo around small leaf lesions",
+      "Raised scabby brown spots on stems and green fruits",
+      "Yellowing and dropping of affected leaves after rain splash"
+    ],
+    "cultural_controls": [
+      "Avoid working in the field while foliage is wet to prevent bacterial spread",
+      "Remove severely affected lower leaves; avoid overhead sprinkler irrigation",
+      "Use disease-free certified seed and hot-water seed treatment for next season"
+    ],
+    "approved_chemicals_and_doses": [
+      "Copper Oxychloride 50% WP @ 2.5-3.0 g/litre of water",
+      "Copper Hydroxide 77% WP @ 2.0 g/litre of water"
+    ],
+    "ppe_instructions": "Use protective gloves, mask, and goggles when spraying copper formulations; keep children and livestock away from freshly sprayed plots.",
+    "waiting_period_phi": "5 to 7 days pre-harvest interval (PHI) for copper-based sprays; wash fruits thoroughly before market.",
+    "section_or_page": "Section 4.5, Bacterial Diseases of Tomato, p. 25",
+    "verbatim_quote": "Rain-splashed small brown spots with yellow halos on tomato leaves may be Bacterial Leaf Spot (Xanthomonas); avoid wet-foliage handling and apply Copper Oxychloride @ 2.5-3.0 g/L observing a 5-7 day PHI."
+  },
+  {
+    "doc_id": "ICAR-IIHR-TOM-04",
+    "title": "ICAR-IIHR & UHS Bagalkot Tomato IPM Bulletin",
+    "source_org": "ICAR-IIHR Bengaluru & UHS Bagalkot",
+    "crop": "Tomato",
+    "disease_or_issue": "Septoria Leaf Spot",
+    "pathogen_or_factor": "Septoria lycopersici (Fungal)",
+    "growth_stages": ["Vegetative", "Flowering", "Early Fruiting"],
+    "favorable_weather": ["heavy rainfall", "high humidity", "wet foliage"],
+    "symptoms": [
+      "Numerous small circular spots (2-5 mm) with dark brown margins and grey/tan centers",
+      "Yellowing of surrounding leaf tissue leading to leaf drop",
+      "Starts on oldest bottom leaves after prolonged rain or splash irrigation"
+    ],
+    "cultural_controls": [
+      "Mulch soil surface with clean straw/plastic to block soil-to-leaf splash",
+      "Prune and destroy infected lower leaves",
+      "Improve row ventilation and remove solanaceous weeds"
+    ],
+    "approved_chemicals_and_doses": [
+      "Mancozeb 75% WP @ 2.5 g/litre of water",
+      "Chlorothalonil 75% WP @ 2.0 g/litre of water"
+    ],
+    "ppe_instructions": "Wear gloves, face mask, full-sleeve shirt, and eye protection during spraying.",
+    "waiting_period_phi": "7 days pre-harvest interval (PHI).",
+    "section_or_page": "Section 4.6, Septoria Leaf Spot, p. 26",
+    "verbatim_quote": "Small circular spots with dark margins and greyish centers appearing on 40-50 day old tomato plants after rain indicate Septoria lycopersici; mulch, sanitize lower leaves, and apply Mancozeb 75% WP @ 2.5 g/L (7-day PHI)."
+  },
+  {
+    "doc_id": "ICAR-IIHR-TOM-05",
+    "title": "ICAR-IIHR Tomato Viral & Vector Management Guide",
+    "source_org": "ICAR-IIHR Bengaluru",
+    "crop": "Tomato",
+    "disease_or_issue": "Tomato Leaf Curl Virus (ToLCV)",
+    "pathogen_or_factor": "Begomovirus transmitted by Whitefly (Bemisia tabaci)",
+    "growth_stages": ["Seedling", "Vegetative", "Flowering"],
+    "favorable_weather": ["warm dry weather", "post-rain warm spell", "high whitefly activity"],
+    "symptoms": [
+      "Upward or downward curling and cupping of young leaves",
+      "Interveinal yellowing and puckering/crinkling of leaf lamina",
+      "Severe stunting of plants and flower drop"
+    ],
+    "cultural_controls": [
+      "Rogue out and bury infected plants early to stop whitefly transmission (no chemical cures the virus)",
+      "Install yellow sticky traps @ 12-15 per hectare to monitor and trap whiteflies",
+      "Grow border barrier crops like maize/sorghum and use resistant hybrids (e.g., Arka Rakshak / Arka Samrat)"
+    ],
+    "approved_chemicals_and_doses": [
+      "Neem oil (Azadirachtin 1500 ppm) @ 3.0 ml/litre of water for whitefly vector suppression",
+      "Imidacloprid 17.8% SL @ 0.3 ml/litre of water (strictly for whitefly vector control in early vegetative stage only)"
+    ],
+    "ppe_instructions": "Wear gloves, mask, and goggles; avoid spraying during bee foraging hours (mid-morning).",
+    "waiting_period_phi": "14 days minimum PHI if Imidacloprid is used; 1-3 days for Neem/Azadirachtin.",
+    "section_or_page": "Section 5.1, Viral Diseases & Whitefly IPM, pp. 30-31",
+    "verbatim_quote": "No chemical cures Tomato Leaf Curl Virus; rogue infected plants, use yellow sticky traps, and manage whitefly vectors with Azadirachtin 1500 ppm @ 3 ml/L or Imidacloprid 17.8% SL @ 0.3 ml/L (14-day PHI)."
+  },
+  {
+    "doc_id": "ICAR-IIHR-TOM-06",
+    "title": "ICAR-IIHR Tomato Pest & Nutrient Advisory",
+    "source_org": "ICAR-IIHR Bengaluru",
+    "crop": "Tomato",
+    "disease_or_issue": "Red Spider Mites",
+    "pathogen_or_factor": "Tetranychus urticae (Arthropod Pest)",
+    "growth_stages": ["Vegetative", "Flowering", "Fruiting"],
+    "favorable_weather": ["hot dry weather", "low humidity", "drought stress"],
+    "symptoms": [
+      "Fine yellow speckling/stippling on upper leaf surface",
+      "Bronzing of leaves and fine silken webbing on leaf undersides",
+      "Leaves curl and dry out under hot, dry conditions"
+    ],
+    "cultural_controls": [
+      "Avoid water stress; provide timely irrigation",
+      "Wash leaf undersides with clean water jet or neem soap spray to dislodge mites",
+      "Conserve predatory mites by avoiding broad-spectrum pyrethroids"
+    ],
+    "approved_chemicals_and_doses": [
+      "Wettable Sulphur 80% WP @ 2.5 g/litre of water",
+      "Spiromesifen 22.9% SC @ 0.8 ml/litre of water (only if infestation exceeds ETL)"
+    ],
+    "ppe_instructions": "Wear gloves, protective mask, and eyewear; spray underside of foliage carefully.",
+    "waiting_period_phi": "5 days PHI for Spiromesifen; 3 days for Wettable Sulphur.",
+    "section_or_page": "Section 5.4, Mite Management, p. 35",
+    "verbatim_quote": "Spider mite speckling and webbing typically flare in hot, dry weather rather than after heavy rain; irrigate adequately and apply Wettable Sulphur 80% WP @ 2.5 g/L (3-day PHI) or Spiromesifen @ 0.8 ml/L (5-day PHI)."
+  },
+  {
+    "doc_id": "ICAR-CPRI-POT-01",
+    "title": "ICAR-CPRI Shimla Package of Practices for Potato — Late Blight",
+    "source_org": "ICAR-Central Potato Research Institute (CPRI)",
+    "crop": "Potato",
+    "disease_or_issue": "Potato Late Blight",
+    "pathogen_or_factor": "Phytophthora infestans (Oomycete)",
+    "growth_stages": ["Vegetative", "Tuber Initiation", "Tuber Bulking"],
+    "favorable_weather": ["heavy rainfall", "fog", "cool humid weather", "cloudiness"],
+    "symptoms": [
+      "Water-soaked dark green to brown/black irregular lesions on leaf tips and margins",
+      "White frosty/cottony sporulation ring on leaf underside in humid mornings",
+      "Blackened stems and firm brown dry rot on tubers"
+    ],
+    "cultural_controls": [
+      "High earthing-up of ridges to protect developing tubers from spore wash-down during rain",
+      "Drain excess rainwater from furrows immediately",
+      "Plant resistant varieties such as Kufri Jyoti or Kufri Giriraj"
+    ],
+    "approved_chemicals_and_doses": [
+      "Mancozeb 75% WP @ 2.5 g/litre of water (prophylactic)",
+      "Cymoxanil 8% + Mancozeb 64% WP @ 2.5-3.0 g/litre of water (curative)"
+    ],
+    "ppe_instructions": "Wear protective mask, chemical gloves, goggles, and full-length clothing during preparation and foliar spraying.",
+    "waiting_period_phi": "7 to 14 days pre-harvest interval (PHI) before dehaulming/harvesting tubers.",
+    "section_or_page": "Section 3.1, Late Blight Management in Potato, pp. 12-14",
+    "verbatim_quote": "ICAR-CPRI recommends high earthing-up, immediate furrow drainage, and prophylactic Mancozeb 75% WP @ 2.5 g/L or Cymoxanil + Mancozeb @ 2.5-3.0 g/L with full PPE and a 7-14 day PHI."
+  },
+  {
+    "doc_id": "ICAR-CPRI-POT-02",
+    "title": "ICAR-CPRI Shimla Package of Practices for Potato — Early Blight",
+    "source_org": "ICAR-Central Potato Research Institute (CPRI)",
+    "crop": "Potato",
+    "disease_or_issue": "Potato Early Blight",
+    "pathogen_or_factor": "Alternaria solani (Fungal)",
+    "growth_stages": ["Vegetative", "Tuber Bulking", "Maturity"],
+    "favorable_weather": ["alternating wet and dry weather", "warm humid weather", "heavy dew"],
+    "symptoms": [
+      "Small oval brown spots with concentric rings on older lower leaves",
+      "Yellowing of leaf tissue between lesions",
+      "Lesions restricted by leaf veins giving angular appearance"
+    ],
+    "cultural_controls": [
+      "Maintain balanced nitrogen and potassium fertility (avoid N deficiency stress)",
+      "Remove crop debris after harvest and rotate with cereals/legumes"
+    ],
+    "approved_chemicals_and_doses": [
+      "Mancozeb 75% WP @ 2.0-2.5 g/litre of water",
+      "Copper Oxychloride 50% WP @ 2.5 g/litre of water"
+    ],
+    "ppe_instructions": "Use mask, gloves, and protective eyewear; avoid drift onto nearby water sources.",
+    "waiting_period_phi": "7 days minimum pre-harvest interval (PHI).",
+    "section_or_page": "Section 3.2, Early Blight of Potato, pp. 15-16",
+    "verbatim_quote": "Concentric-ringed brown lesions on mature lower potato leaves are managed via balanced NPK nutrition, debris sanitation, and Mancozeb 75% WP @ 2.0-2.5 g/L with 7-day PHI and full PPE."
+  },
+  {
+    "doc_id": "ICAR-NRRI-RICE-01",
+    "title": "ICAR-NRRI Cuttack Rice Crop Protection Handbook — Blast Disease",
+    "source_org": "ICAR-National Rice Research Institute (NRRI)",
+    "crop": "Rice",
+    "disease_or_issue": "Rice Leaf Blast",
+    "pathogen_or_factor": "Magnaporthe oryzae (Fungal)",
+    "growth_stages": ["Seedling", "Tillering", "Panicle Initiation"],
+    "favorable_weather": ["high humidity", "heavy dew", "cloudy weather", "excess nitrogen"],
+    "symptoms": [
+      "Spindle-shaped or diamond-shaped spots with grey-white centers and brown margins",
+      "Lesions coalesce causing drying and scorching of rice leaves",
+      "Neck rot symptom when infection occurs at panicle stage"
+    ],
+    "cultural_controls": [
+      "Avoid excessive top-dressing of nitrogenous fertilizers during cloudy humid days",
+      "Maintain proper water level and remove weed hosts like Digitaria",
+      "Use tolerant varieties (e.g., Sahbhagi Dhan, MTU 1010)"
+    ],
+    "approved_chemicals_and_doses": [
+      "Tricyclazole 75% WP @ 0.6 g/litre of water",
+      "Isoprothiolane 40% EC @ 1.5 ml/litre of water"
+    ],
+    "ppe_instructions": "Wear waterproof boots, chemical gloves, face mask, and full-sleeve shirt during paddy spraying.",
+    "waiting_period_phi": "21 days minimum pre-harvest interval (PHI) for Tricyclazole before paddy harvest.",
+    "section_or_page": "Section 2.1, Rice Blast Management, pp. 7-9",
+    "verbatim_quote": "Diamond-shaped grey-centered lesions with brown borders on paddy leaves indicate Rice Blast; split nitrogen doses and spray Tricyclazole 75% WP @ 0.6 g/L observing full PPE and a 21-day PHI."
+  },
+  {
+    "doc_id": "ICAR-NRRI-RICE-02",
+    "title": "ICAR-NRRI Cuttack Rice Crop Protection Handbook — Bacterial Leaf Blight",
+    "source_org": "ICAR-National Rice Research Institute (NRRI)",
+    "crop": "Rice",
+    "disease_or_issue": "Rice Bacterial Leaf Blight",
+    "pathogen_or_factor": "Xanthomonas oryzae pv. oryzae (Bacterial)",
+    "growth_stages": ["Tillering", "Booting", "Heading"],
+    "favorable_weather": ["heavy rainfall", "strong winds", "warm humid weather", "flooding"],
+    "symptoms": [
+      "Water-soaked yellow-orange stripes starting from leaf tips and margins",
+      "Wavy yellow-brown drying along leaf edges",
+      "Milky bacterial ooze droplets on young morning lesions"
+    ],
+    "cultural_controls": [
+      "Drain standing floodwater temporarily and withhold nitrogen top-dressing",
+      "Avoid clipping seedling leaf tips before transplanting",
+      "Keep irrigation channels clean of infected stubble"
+    ],
+    "approved_chemicals_and_doses": [
+      "Copper Hydroxide 77% WP @ 2.0 g/litre of water",
+      "Copper Oxychloride 50% WP @ 2.5 g/litre of water (preventive barrier)"
+    ],
+    "ppe_instructions": "Wear gloves, protective goggles, mask, and boots while spraying paddy fields.",
+    "waiting_period_phi": "7 days minimum pre-harvest interval (PHI) for copper sprays.",
+    "section_or_page": "Section 2.4, Bacterial Blight in Paddy, pp. 13-14",
+    "verbatim_quote": "Yellow-orange wavy stripes from paddy leaf tips following heavy wind and rain suggest Bacterial Leaf Blight; drain excess water, pause nitrogen, and apply Copper Hydroxide @ 2.0 g/L (7-day PHI)."
+  },
+  {
+    "doc_id": "ICAR-IIWBR-WHT-01",
+    "title": "ICAR-IIWBR Karnal Wheat Rust Advisory Bulletin",
+    "source_org": "ICAR-IIWBR Karnal & PAU Ludhiana",
+    "crop": "Wheat",
+    "disease_or_issue": "Wheat Yellow (Stripe) Rust",
+    "pathogen_or_factor": "Puccinia striiformis (Fungal)",
+    "growth_stages": ["Tillering", "Jointing", "Booting", "Heading"],
+    "favorable_weather": ["cool humid weather", "morning dew", "winter rain"],
+    "symptoms": [
+      "Bright yellow to orange powdery pustules arranged in narrow linear stripes along leaf veins",
+      "Yellow powdery dust rubs off onto fingers when touched",
+      "Early leaf drying and shriveled wheat grains if unchecked"
+    ],
+    "cultural_controls": [
+      "Inspect lower and shaded crop pockets weekly from December to February",
+      "Grow rust-resistant wheat varieties (e.g., HD 3086, DBW 187)",
+      "Spray only affected foci early to prevent field-wide spread"
+    ],
+    "approved_chemicals_and_doses": [
+      "Propiconazole 25% EC @ 1.0 ml/litre of water",
+      "Tebuconazole 25.9% EC @ 1.0 ml/litre of water"
+    ],
+    "ppe_instructions": "Wear chemical gloves, mask, goggles, and full-length clothing; avoid spraying in high wind.",
+    "waiting_period_phi": "20 to 25 days pre-harvest interval (PHI) before wheat harvesting.",
+    "section_or_page": "Section 1.2, Stripe Rust Control Protocol, pp. 4-6",
+    "verbatim_quote": "Linear stripes of yellow powdery pustules on wheat leaves in cool humid weather indicate Yellow Rust; spot-spray Propiconazole 25% EC @ 1 ml/L with full PPE and a 20-25 day PHI."
+  },
+  {
+    "doc_id": "ICAR-IIMR-MZ-01",
+    "title": "ICAR-IIMR Maize Pathology & IPM Manual",
+    "source_org": "ICAR-Indian Institute of Maize Research (IIMR)",
+    "crop": "Maize",
+    "disease_or_issue": "Northern Corn Leaf Blight",
+    "pathogen_or_factor": "Exserohilum turcicum (Fungal)",
+    "growth_stages": ["Vegetative", "Tasseling", "Silking"],
+    "favorable_weather": ["heavy rainfall", "high humidity", "moderate temperatures"],
+    "symptoms": [
+      "Long, cigar-shaped greyish-green to tan-brown lesions (5-15 cm) parallel to leaf veins",
+      "Lesions start on lower leaves and progress upward after rain",
+      "Premature blighting of foliage during grain filling"
+    ],
+    "cultural_controls": [
+      "Deep plough infected maize stalks after harvest",
+      "Follow crop rotation with pulses/oilseeds and ensure proper drainage"
+    ],
+    "approved_chemicals_and_doses": [
+      "Mancozeb 75% WP @ 2.5 g/litre of water",
+      "Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1.0 ml/litre of water"
+    ],
+    "ppe_instructions": "Wear gloves, mask, and protective glasses when spraying tall maize canopy.",
+    "waiting_period_phi": "14 days pre-harvest interval (PHI).",
+    "section_or_page": "Section 3.1, Turcicum Leaf Blight in Maize, pp. 11-12",
+    "verbatim_quote": "Cigar-shaped grey-tan lesions on maize leaves in humid rainy periods indicate Northern Corn Leaf Blight; incorporate crop residue and spray Mancozeb 75% WP @ 2.5 g/L (14-day PHI, full PPE)."
+  },
+  {
+    "doc_id": "ICAR-IIHR-CHL-01",
+    "title": "ICAR-IIHR & UAS Dharwad Chilli IPM Advisory",
+    "source_org": "ICAR-IIHR Bengaluru & UAS Dharwad",
+    "crop": "Chilli",
+    "disease_or_issue": "Chilli Anthracnose & Fruit Rot",
+    "pathogen_or_factor": "Colletotrichum capsici (Fungal)",
+    "growth_stages": ["Flowering", "Fruiting", "Ripening"],
+    "favorable_weather": ["heavy rainfall", "high humidity", "splashing rain"],
+    "symptoms": [
+      "Sunken circular brown-black spots with concentric acervuli rings on leaves and fruits",
+      "Die-back of tender twigs from tip downward",
+      "Yellowing and premature fruit drop in wet weather"
+    ],
+    "cultural_controls": [
+      "Collect and destroy rotted chilli fruits and dried twigs immediately",
+      "Ensure raised-bed drainage and avoid dense planting"
+    ],
+    "approved_chemicals_and_doses": [
+      "Copper Oxychloride 50% WP @ 2.5 g/litre of water",
+      "Difenoconazole 25% EC @ 0.5 ml/litre of water"
+    ],
+    "ppe_instructions": "Wear gloves, protective mask, goggles, and full sleeves during foliar sprays.",
+    "waiting_period_phi": "7 to 10 days minimum pre-harvest interval (PHI) before picking chillies.",
+    "section_or_page": "Section 6.2, Chilli Die-back & Fruit Rot, pp. 41-42",
+    "verbatim_quote": "Sunken dark concentric lesions on chilli leaves/fruits and twig die-back after rain indicate Colletotrichum capsici; remove infected pods and apply Copper Oxychloride @ 2.5 g/L or Difenoconazole @ 0.5 ml/L (7-10 day PHI)."
+  },
+  {
+    "doc_id": "ICAR-NRCG-GRP-01",
+    "title": "ICAR-NRCG Pune Grapevine Disease Management Schedule",
+    "source_org": "ICAR-National Research Centre for Grapes (NRCG)",
+    "crop": "Grape",
+    "disease_or_issue": "Grape Powdery Mildew",
+    "pathogen_or_factor": "Erysiphe necator (Fungal)",
+    "growth_stages": ["Vegetative", "Flowering", "Berry Development"],
+    "favorable_weather": ["warm humid weather", "cloudy weather", "dense canopy"],
+    "symptoms": [
+      "Ash-white powdery fungal coating on upper and lower leaf surfaces",
+      "Curling/distortion of young grape leaves and shoots",
+      "Russeting and cracking of developing berries"
+    ],
+    "cultural_controls": [
+      "Carry out timely shoot thinning and canopy opening for sunlight and airflow",
+      "Remove basal water-shoots and avoid excess nitrogen"
+    ],
+    "approved_chemicals_and_doses": [
+      "Wettable Sulphur 80% WP @ 2.0 g/litre of water",
+      "Myclobutanil 10% WP @ 0.4 g/litre of water"
+    ],
+    "ppe_instructions": "Wear gloves, respirator mask, and eyewear; do not spray sulphur when temperature exceeds 32°C.",
+    "waiting_period_phi": "7 days PHI for Wettable Sulphur; 14 days for Myclobutanil.",
+    "section_or_page": "Section 2.3, Powdery Mildew Schedule, pp. 9-10",
+    "verbatim_quote": "Ash-white powdery coating on grapevine leaves is managed via canopy thinning and Wettable Sulphur 80% WP @ 2.0 g/L (7-day PHI) or Myclobutanil @ 0.4 g/L (14-day PHI) with full PPE."
+  }
+]

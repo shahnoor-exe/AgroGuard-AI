@@ -1,8 +1,8 @@
-# AgroGuard AI - Complete Setup Guide
+# CropDesk - Complete Setup Guide
 
 ## System Overview
 
-AgroGuard AI is a complete production-ready full-stack agricultural AI system consisting of:
+CropDesk is a complete production-ready full-stack agricultural AI system consisting of:
 
 1. **Backend API** (Flask) at `smartcrop_backend/`
 2. **Flutter Mobile App** at `smartcrop_mobile/`

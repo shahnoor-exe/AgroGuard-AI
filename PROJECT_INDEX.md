@@ -1,6 +1,6 @@
-# AgroGuard AI - Project File Structure & Purpose
+# CropDesk - Project File Structure & Purpose
 
-Complete index of all files in the AgroGuard AI project with descriptions and purposes.
+Complete index of all files in the CropDesk project with descriptions and purposes.
 
 ---
 

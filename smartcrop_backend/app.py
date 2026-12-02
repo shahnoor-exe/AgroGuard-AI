@@ -1,5 +1,5 @@
 """
-AgroGuard AI Backend - Main Flask Application
+CropDesk Backend - Main Flask Application
 Production-ready REST API for crop recommendation and disease detection
 """
 
@@ -80,7 +80,7 @@ def health_check():
     return jsonify({
         'status': 'healthy',
         'timestamp': datetime.now().isoformat(),
-        'service': 'AgroGuard AI Backend'
+        'service': 'CropDesk Backend'
     }), 200
 
 
@@ -489,7 +489,7 @@ def internal_error(error):
 # ============================================================================
 
 if __name__ == '__main__':
-    logger.info("🌾 AgroGuard AI Backend Starting...")
+    logger.info("🌾 CropDesk Backend Starting...")
     logger.info("Loading ML models and services...")
     
     # Run Flask app

@@ -7,15 +7,15 @@ import 'screens/govt_portal_screen.dart';
 import 'core/lang_provider.dart';
 
 void main() {
-  runApp(const AgroGuardAIApp());
+  runApp(const CropDeskApp());
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// AgroGuard AI by CoderPirates – Professional Farming Theme
+// CropDesk – Professional Farming & Advisory Theme
 // ─────────────────────────────────────────────────────────────────────────────
 
-class AgroGuardAIApp extends StatelessWidget {
-  const AgroGuardAIApp({Key? key}) : super(key: key);
+class CropDeskApp extends StatelessWidget {
+  const CropDeskApp({Key? key}) : super(key: key);
 
   // Earthy, warm farming palette
   static const Color primaryGreen   = Color(0xFF2D6A4F);

@@ -618,7 +618,7 @@ class _FloatingLeaf extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// AgroGuard Logo Widget – Shield + Leaf motif, no image file required
+// CropDesk Logo Widget – Shield + Leaf motif, no image file required
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _CoderPiratesLogo extends StatelessWidget {

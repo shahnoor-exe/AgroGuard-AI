@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// AgroGuard AI – Language Provider
+// CropDesk – Language Provider
 // Global ValueNotifier + Translation Maps for 5 Indian languages + English
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -13,6 +13,7 @@ class AppLang {
 
   static const List<Map<String, String>> languages = [
     {'code': 'en', 'name': 'English',  'native': 'English', 'flag': '🇬🇧'},
+    {'code': 'kn', 'name': 'Kannada',  'native': 'ಕನ್ನಡ',   'flag': '🇮🇳'},
     {'code': 'hi', 'name': 'Hindi',    'native': 'हिन्दी',   'flag': '🇮🇳'},
     {'code': 'pa', 'name': 'Punjabi',  'native': 'ਪੰਜਾਬੀ',  'flag': '🇮🇳'},
     {'code': 'ta', 'name': 'Tamil',    'native': 'தமிழ்',   'flag': '🇮🇳'},
@@ -35,8 +36,8 @@ class AppStrings {
   static const Map<String, Map<String, String>> _strings = {
     // ── ENGLISH ──────────────────────────────────────────────────────────────
     'en': {
-      'appName':          'AgroGuard AI',
-      'appBarTitle':      'AgroGuard AI  |  CoderPirates',
+      'appName':          'CropDesk',
+      'appBarTitle':      'CropDesk  |  Crop Advisory',
       'byCoderPirates':   'by CoderPirates',
       'tagline':          'Nurturing Every Harvest with Intelligence',
       'motto':            'Protecting farms, empowering farmers',
@@ -53,12 +54,12 @@ class AppStrings {
       'fieldMonitorSub':  'Live sensor dashboard',
       'ecoGuardian':      'Eco\nGuardian',
       'ecoGuardianSub':   'Sustainability insights',
-      'aboutTitle':       'About AgroGuard AI by CoderPirates',
+      'aboutTitle':       'About CropDesk',
       'about1':           'Machine learning crop recommendations based on soil & weather',
       'about2':           'Camera-based leaf disease detection with treatment plans',
       'about3':           'Real-time IoT sensor monitoring for field conditions',
       'about4':           'Organic & bio-control alternatives for sustainable farming',
-      'version':          'AgroGuard AI by CoderPirates v1.0.0',
+      'version':          'CropDesk v1.0.0',
       'copyright':        '© 2025 CoderPirates',
       'selectLanguage':   'Select Language',
       'language':         'Language',
@@ -237,10 +238,21 @@ class AppStrings {
       'trendDeclining':   'Declining',
     },
 
+    // ── KANNADA ───────────────────────────────────────────────────────────────
+    'kn': {
+      'appName':          'ಕ್ರಾಪ್‌ಡೆಸ್ಕ್ (CropDesk)',
+      'appBarTitle':      'ಕ್ರಾಪ್‌ಡೆಸ್ಕ್ (CropDesk)',
+      'tagline':          'AI ಆಧಾರಿತ ಬೆಳೆ ಸಲಹೆ ಮತ್ತು ಪ್ರಕರಣ ನಿರ್ವಹಣಾ ಸಹಾಯಕ',
+      'diseaseDetector':  'ರೋಗ\nಪತ್ತೆದಾರ',
+      'diseaseDetectorSub': 'ಎಲೆ ಚಿತ್ರ ಮತ್ತು ಧ್ವನಿ ವಿಶ್ಲೇಷಣೆ',
+      'selectLanguage':   'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ',
+      'language':         'ಭಾಷೆ',
+    },
+
     // ── HINDI ─────────────────────────────────────────────────────────────────
     'hi': {
-      'appName':          'एग्रोगार्ड AI',
-      'appBarTitle':      'एग्रोगार्ड AI  |  CoderPirates',
+      'appName':          'क्रॉपडेस्क (CropDesk)',
+      'appBarTitle':      'क्रॉपडेस्क (CropDesk)',
       'byCoderPirates':   'CoderPirates द्वारा',
       'tagline':          'हर फसल को बुद्धिमत्ता से पोषित करना',
       'motto':            'खेतों की रक्षा, किसानों का सशक्तिकरण',
@@ -257,12 +269,12 @@ class AppStrings {
       'fieldMonitorSub':  'लाइव सेंसर डैशबोर्ड',
       'ecoGuardian':      'पर्यावरण\nरक्षक',
       'ecoGuardianSub':   'स्थायित्व अंतर्दृष्टि',
-      'aboutTitle':       'AgroGuard AI के बारे में',
+      'aboutTitle':       'CropDesk के बारे में',
       'about1':           'मिट्टी और मौसम के आधार पर ML फसल सुझाव',
       'about2':           'कैमरे से पत्ती रोग की पहचान और उपचार',
       'about3':           'रियल-टाइम IoT सेंसर निगरानी',
       'about4':           'टिकाऊ खेती के लिए जैविक विकल्प',
-      'version':          'एग्रोगार्ड AI - CoderPirates v1.0.0',
+      'version':          'क्रॉपडेस्क (CropDesk) v1.0.0',
       'copyright':        '© 2025 CoderPirates',
       'selectLanguage':   'भाषा चुनें',
       'language':         'भाषा',
@@ -443,8 +455,8 @@ class AppStrings {
 
     // ── PUNJABI ──────────────────────────────────────────────────────────────
     'pa': {
-      'appName':          'ਐਗਰੋਗਾਰਡ AI',
-      'appBarTitle':      'ਐਗਰੋਗਾਰਡ AI  |  CoderPirates',
+      'appName':          'ਕ੍ਰੌਪਡੈਸਕ (CropDesk)',
+      'appBarTitle':      'ਕ੍ਰੌਪਡੈਸਕ (CropDesk)',
       'byCoderPirates':   'CoderPirates ਦੁਆਰਾ',
       'tagline':          'ਹਰ ਫਸਲ ਨੂੰ ਬੁੱਧੀਮਾਨੀ ਨਾਲ ਪੋਸ਼ਿਤ ਕਰਨਾ',
       'motto':            'ਖੇਤਾਂ ਦੀ ਰੱਖਿਆ, ਕਿਸਾਨਾਂ ਦਾ ਸਸ਼ਕਤੀਕਰਨ',
@@ -461,12 +473,12 @@ class AppStrings {
       'fieldMonitorSub':  'ਲਾਈਵ ਸੈਂਸਰ ਡੈਸ਼ਬੋਰਡ',
       'ecoGuardian':      'ਵਾਤਾਵਰਣ\nਰੱਖਿਅਕ',
       'ecoGuardianSub':   'ਸਥਿਰਤਾ ਸੂਝ',
-      'aboutTitle':       'ਐਗਰੋਗਾਰਡ AI ਬਾਰੇ',
+      'aboutTitle':       'CropDesk ਬਾਰੇ',
       'about1':           'ਮਿੱਟੀ ਅਤੇ ਮੌਸਮ ਦੇ ਆਧਾਰ \'ਤੇ ML ਸਿਫਾਰਿਸ਼ਾਂ',
       'about2':           'ਕੈਮਰੇ ਨਾਲ ਪੱਤੀ ਰੋਗ ਦੀ ਪਛਾਣ',
       'about3':           'ਰੀਅਲ-ਟਾਈਮ IoT ਸੈਂਸਰ ਨਿਗਰਾਨੀ',
       'about4':           'ਟਿਕਾਊ ਖੇਤੀ ਲਈ ਜੈਵਿਕ ਬਦਲ',
-      'version':          'ਐਗਰੋਗਾਰਡ AI - CoderPirates v1.0.0',
+      'version':          'ਕ੍ਰੌਪਡੈਸਕ (CropDesk) v1.0.0',
       'copyright':        '© 2025 CoderPirates',
       'selectLanguage':   'ਭਾਸ਼ਾ ਚੁਣੋ',
       'language':         'ਭਾਸ਼ਾ',
@@ -644,8 +656,8 @@ class AppStrings {
 
     // ── TAMIL ────────────────────────────────────────────────────────────────
     'ta': {
-      'appName':          'அக்ரோகார்ட் AI',
-      'appBarTitle':      'அக்ரோகார்ட் AI  |  CoderPirates',
+      'appName':          'கிராப்டெஸ்க் (CropDesk)',
+      'appBarTitle':      'கிராப்டெஸ்க் (CropDesk)',
       'byCoderPirates':   'CoderPirates இன்',
       'tagline':          'ஒவ்வொரு அறுவடையையும் அறிவுடன் வளர்க்கிறோம்',
       'motto':            'விவசாயத்தை காக்கிறோம், விவசாயிகளை வலுப்படுத்துகிறோம்',
@@ -662,12 +674,12 @@ class AppStrings {
       'fieldMonitorSub':  'நேரடி சென்சார் டாஷ்போர்டு',
       'ecoGuardian':      'சுற்றுச்சூழல்\nகாவலர்',
       'ecoGuardianSub':   'நிலைத்தன்மை நுண்ணறிவு',
-      'aboutTitle':       'AgroGuard AI பற்றி',
+      'aboutTitle':       'CropDesk பற்றி',
       'about1':           'மண் மற்றும் வானிலை அடிப்படையில் ML பரிந்துரைகள்',
       'about2':           'கேமரா மூலம் இலை நோய் கண்டறிதல்',
       'about3':           'நேரடி IoT சென்சார் கண்காணிப்பு',
       'about4':           'நிலையான விவசாயத்திற்கான இயற்கை மாற்றுகள்',
-      'version':          'அக்ரோகார்ட் AI - CoderPirates v1.0.0',
+      'version':          'கிராப்டெஸ்க் (CropDesk) v1.0.0',
       'copyright':        '© 2025 CoderPirates',
       'selectLanguage':   'மொழியை தேர்ந்தெடுக்கவும்',
       'language':         'மொழி',
@@ -845,8 +857,8 @@ class AppStrings {
 
     // ── BENGALI ──────────────────────────────────────────────────────────────
     'bn': {
-      'appName':          'অ্যাগ্রোগার্ড AI',
-      'appBarTitle':      'অ্যাগ্রোগার্ড AI  |  CoderPirates',
+      'appName':          'ক্রপডেস্ক (CropDesk)',
+      'appBarTitle':      'ক্রপডেস্ক (CropDesk)',
       'byCoderPirates':   'CoderPirates দ্বারা',
       'tagline':          'প্রতিটি ফসল বুদ্ধিমত্তার সাথে লালন করা',
       'motto':            'খামার রক্ষা, কৃষক ক্ষমতায়ন',
@@ -863,12 +875,12 @@ class AppStrings {
       'fieldMonitorSub':  'লাইভ সেন্সর ড্যাশবোর্ড',
       'ecoGuardian':      'পরিবেশ\nরক্ষক',
       'ecoGuardianSub':   'টেকসই অন্তর্দৃষ্টি',
-      'aboutTitle':       'AgroGuard AI সম্পর্কে',
+      'aboutTitle':       'CropDesk সম্পর্কে',
       'about1':           'মাটি ও আবহাওয়ার উপর ভিত্তি করে ML ফসল সুপারিশ',
       'about2':           'ক্যামেরা-ভিত্তিক পাতার রোগ সনাক্তকরণ',
       'about3':           'রিয়েল-টাইম IoT সেন্সর পর্যবেক্ষণ',
       'about4':           'টেকসই চাষের জন্য জৈব বিকল্প',
-      'version':          'অ্যাগ্রোগার্ড AI - CoderPirates v1.0.0',
+      'version':          'ক্রপডেস্ক (CropDesk) v1.0.0',
       'copyright':        '© 2025 CoderPirates',
       'selectLanguage':   'ভাষা নির্বাচন করুন',
       'language':         'ভাষা',

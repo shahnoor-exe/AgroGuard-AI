@@ -1,4 +1,4 @@
-# 🌾 AgroGuard AI - Complete Technical Architecture & Hardware Components
+# 🌾 CropDesk - Complete Technical Architecture & Hardware Components
 
 **Version:** 1.0.0  
 **Date:** February 20, 2026  
@@ -10,7 +10,7 @@
 
 ### 1.1 System Overview
 
-**AgroGuard AI** is an integrated IoT-enabled agricultural intelligence system combining:
+**CropDesk** is an integrated IoT-enabled agricultural intelligence system combining:
 - Advanced computer vision for disease detection
 - Real-time sensor data analytics
 - Machine learning-based crop recommendations
@@ -18,7 +18,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                    AgroGuard AI System                   │
+│                    CropDesk System                   │
 ├─────────────────────────────────────────────────────────┤
 │                                                           │
 │  ┌──────────────────────────────────────────────────┐  │

@@ -1,4 +1,4 @@
-"""AgroGuard AI Backend Services"""
+"""CropDesk Backend Services"""
 
 from .crop_service import CropRecommender
 from .disease_service import DiseaseDetector

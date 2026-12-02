@@ -82,7 +82,7 @@ def _try_fetch_agmarknet_alerts():
     alerts = []
     if not requests:
         return alerts
-    headers = {'User-Agent': 'AgroGuard-AI/1.0 (Agricultural Decision Support)'}
+    headers = {'User-Agent': 'CropDesk/1.0 (Agricultural Decision Support)'}
 
     try:
         resp = requests.get(AGMARKNET_URL, headers=headers, timeout=10)

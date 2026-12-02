@@ -1,6 +1,6 @@
-# AgroGuard AI - Production Deployment Guide
+# CropDesk - Production Deployment Guide
 
-Complete step-by-step guide for deploying AgroGuard AI to production environments.
+Complete step-by-step guide for deploying CropDesk to production environments.
 
 ---
 
@@ -221,7 +221,7 @@ flutter build appbundle --release
 
 4. **Upload to Google Play:**
 - Go to: https://play.google.com/console
-- Create new app "AgroGuard AI"
+- Create new app "CropDesk"
 - Upload app-release.aab
 - Fill app details, screenshots, description
 - Submit for review (24-48 hours typically)
@@ -404,7 +404,7 @@ flutter run --dart-define=API_BASE_URL=https://smartcrop-api.herokuapp.com
 **Create .github/workflows/deploy.yml:**
 
 ```yaml
-name: Deploy AgroGuard AI
+name: Deploy CropDesk
 
 on:
   push:

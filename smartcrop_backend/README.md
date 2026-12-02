@@ -1,4 +1,13 @@
-# 🌾 SmartCrop AI - Backend API
+---
+title: CropDesk Backend API
+emoji: 🌾
+colorFrom: green
+colorTo: yellow
+sdk: docker
+app_port: 7860
+---
+
+# 🌾 CropDesk (SmartCrop) - Backend API
 
 **Production-Ready REST API for Crop Recommendation & Disease Detection**
 
@@ -91,7 +100,7 @@ GET /health
 {
   "status": "healthy",
   "timestamp": "2024-02-20T10:30:00",
-  "service": "AgroGuard AI Backend"
+  "service": "CropDesk Backend"
 }
 ```
 
@@ -396,7 +405,7 @@ For issues:
 
 ## 📄 License
 
-Part of AgroGuard AI project for agricultural innovation.
+Part of CropDesk project for agricultural innovation.
 
 ---
 

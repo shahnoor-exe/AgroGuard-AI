@@ -1,6 +1,6 @@
-import 'package:agroguard_ai/core/providers/app_providers.dart';
-import 'package:agroguard_ai/core/services/api_service.dart';
-import 'package:agroguard_ai/core/services/localization_service.dart';
+import 'package:cropdesk/core/providers/app_providers.dart';
+import 'package:cropdesk/core/services/api_service.dart';
+import 'package:cropdesk/core/services/localization_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -198,17 +198,17 @@ void main() {
   group('LocalizationService Tests', () {
     test('Translate English', () {
       final translated = LocalizationService.translate('app_title', 'en');
-      expect(translated, 'AgroGuard AI');
+      expect(translated, 'CropDesk');
     });
 
     test('Translate Spanish', () {
       final translated = LocalizationService.translate('app_title', 'es');
-      expect(translated, 'AgroGuard AI');
+      expect(translated, 'CropDesk');
     });
 
     test('Translate Hindi', () {
       final translated = LocalizationService.translate('app_title', 'hi');
-      expect(translated, 'AgroGuard AI');
+      expect(translated, 'CropDesk');
     });
 
     test('Get supported languages', () {

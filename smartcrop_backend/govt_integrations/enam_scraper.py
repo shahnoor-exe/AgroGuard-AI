@@ -94,7 +94,7 @@ def _try_live_fetch():
     """Attempt to fetch from real eNAM / Agmarknet. Returns list of dicts or None."""
     if not requests:
         return None
-    headers = {'User-Agent': 'AgroGuard-AI/1.0 (Agricultural Decision Support)'}
+    headers = {'User-Agent': 'CropDesk/1.0 (Agricultural Decision Support)'}
     try:
         resp = requests.get(ENAM_API, headers=headers, timeout=8)
         if resp.status_code == 200:

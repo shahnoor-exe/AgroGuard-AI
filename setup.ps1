@@ -1,5 +1,5 @@
 # ============================================================
-#  AgroGuard AI — ONE-TIME SETUP SCRIPT
+#  CropDesk — ONE-TIME SETUP SCRIPT
 #  Run this ONCE to install all dependencies.
 #  After this, use  .\start.ps1  every time you want to run.
 # ============================================================
@@ -10,7 +10,7 @@ $Mobile  = Join-Path $Root "smartcrop_mobile"
 
 Write-Host ""
 Write-Host "======================================" -ForegroundColor Cyan
-Write-Host "  AgroGuard AI - Setup" -ForegroundColor Cyan
+Write-Host "  CropDesk - Setup" -ForegroundColor Cyan
 Write-Host "======================================" -ForegroundColor Cyan
 
 # -- 1. Check Python -----------------------------------------------

@@ -1,4 +1,4 @@
 """
-Government Portal Integration Module for AgroGuard AI
+Government Portal Integration Module for CropDesk
 Integrates: eNAM, Agmarknet, mKisan, myScheme, PMFBY
 """

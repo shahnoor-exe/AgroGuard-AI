@@ -1,5 +1,5 @@
 """
-AgroGuard AI - Mock Backend Server
+CropDesk - Mock Backend Server
 This is a simple Flask backend for testing the Flutter Web application
 without needing to implement the full ML model.
 
@@ -49,7 +49,7 @@ def index():
     """Health check endpoint"""
     return jsonify({
         'status': 'running',
-        'app': 'AgroGuard AI Mock Backend',
+        'app': 'CropDesk Mock Backend',
         'timestamp': datetime.now().isoformat(),
         'version': '1.0.0'
     }), 200
@@ -213,7 +213,7 @@ def health_check():
 def api_info():
     """Get API information"""
     return jsonify({
-        'name': 'AgroGuard AI Backend',
+        'name': 'CropDesk Backend',
         'version': '1.0.0',
         'description': 'AI-powered crop disease detection and smart farming advisory system',
         'endpoints': {
@@ -247,7 +247,7 @@ def server_error(error):
 
 if __name__ == '__main__':
     print("=" * 60)
-    print("🚀 AgroGuard AI - Mock Backend Server")
+    print("🚀 CropDesk - Mock Backend Server")
     print("=" * 60)
     print("Starting Flask server...")
     print("📍 Server running at: http://localhost:5000")

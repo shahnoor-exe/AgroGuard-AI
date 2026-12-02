@@ -269,7 +269,7 @@ def _try_fetch_live_schemes():
     extra = []
     if not requests:
         return extra
-    headers = {'User-Agent': 'AgroGuard-AI/1.0 (Agricultural Decision Support)'}
+    headers = {'User-Agent': 'CropDesk/1.0 (Agricultural Decision Support)'}
 
     # 1) Try myScheme.gov.in
     try:

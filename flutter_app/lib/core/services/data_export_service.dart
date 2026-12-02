@@ -42,7 +42,7 @@ class DataExportService {
       final csv = const ListToCsvConverter().convert(rows);
       final directory = await getApplicationDocumentsDirectory();
       final fileName =
-          'agroguard_predictions_${DateFormat('yyyy-MM-dd_HHmmss').format(DateTime.now())}.csv';
+          'cropdesk_predictions_${DateFormat('yyyy-MM-dd_HHmmss').format(DateTime.now())}.csv';
       final file = File('${directory.path}/$fileName');
 
       await file.writeAsString(csv);
@@ -68,7 +68,7 @@ class DataExportService {
       final prettyJson = const JsonEncoder.withIndent('  ').convert(jsonData);
       final directory = await getApplicationDocumentsDirectory();
       final fileName =
-          'agroguard_predictions_${DateFormat('yyyy-MM-dd_HHmmss').format(DateTime.now())}.json';
+          'cropdesk_predictions_${DateFormat('yyyy-MM-dd_HHmmss').format(DateTime.now())}.json';
       final file = File('${directory.path}/$fileName');
 
       await file.writeAsString(prettyJson);
@@ -87,12 +87,12 @@ class DataExportService {
 
       final directory = await getApplicationDocumentsDirectory();
       final fileName =
-          'agroguard_report_${DateFormat('yyyy-MM-dd_HHmmss').format(DateTime.now())}.txt';
+          'cropdesk_report_${DateFormat('yyyy-MM-dd_HHmmss').format(DateTime.now())}.txt';
       final file = File('${directory.path}/$fileName');
 
       final StringBuffer buffer = StringBuffer();
       buffer.writeln('═' * 80);
-      buffer.writeln('AgroGuard AI - Disease Detection Report');
+      buffer.writeln('CropDesk - Disease Detection Report');
       buffer.writeln('═' * 80);
       buffer.writeln('Generated: ${DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.now())}');
       buffer.writeln('Total Predictions: ${predictions.length}');
@@ -140,7 +140,7 @@ class DataExportService {
       final directory = await getApplicationDocumentsDirectory();
       final files = Directory(directory.path)
           .listSync()
-          .where((f) => f.path.contains('agroguard'))
+          .where((f) => f.path.contains('cropdesk'))
           .map((f) => File(f.path))
           .toList();
       return files;

@@ -23,7 +23,14 @@ venv/
 # ── Backend uploads & logs ───────────────────────────────────
 smartcrop_backend/uploads/*
 !smartcrop_backend/uploads/.gitkeep
+smartcrop_backend/media/
+smartcrop_backend/qdrant_data/
 smartcrop.log
+.playwright-mcp/
+screenshots/
+cropdesk_web/node_modules/
+cropdesk_web/dist/
+.pytest_cache/
 
 # ── IDE ──────────────────────────────────────────────────────
 .idea/

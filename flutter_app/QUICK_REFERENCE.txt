@@ -1,4 +1,4 @@
-# 🚀 AgroGuard AI - Quick Reference Card
+# 🚀 CropDesk - Quick Reference Card
 
 ## ⚡ Running the App (2 Commands)
 
@@ -22,7 +22,7 @@ flutter run -d chrome
 ## 📱 What You'll See
 
 ### Home Screen
-- **Green AppBar** with "AgroGuard AI" title
+- **Green AppBar** with "CropDesk" title
 - **Hero Section** with feature icons
 - **Upload Widget** - Send crop images for disease detection
 - **Sensor Dashboard** - View soil moisture, temperature, humidity
@@ -169,7 +169,7 @@ Test Sensor:  http://localhost:5000/sensor (GET)
 
 ## 📊 Project Info
 
-- **Name**: AgroGuard AI
+- **Name**: CropDesk
 - **Type**: Flutter Web App
 - **Size**: ~2-3 MB (gzipped)
 - **Theme**: Green agriculture (Material 3)

@@ -1,6 +1,6 @@
 {
-  "name": "AgroGuard AI By CoderPirate",
-  "short_name": "AgroGuard",
+  "name": "CropDesk",
+  "short_name": "CropDesk",
   "description": "AI-powered crop disease detection and smart farming advisory system",
   "start_url": "/",
   "display": "standalone",

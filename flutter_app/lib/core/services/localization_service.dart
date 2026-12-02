@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class LocalizationService {
   static const Map<String, Map<String, String>> translations = {
     'en': {
-      'app_title': 'AgroGuard AI By CoderPirate',
+      'app_title': 'CropDesk',
       'subtitle': 'AI-Powered Crop Disease Detection & Smart Advisory',
       'upload_image': 'Upload Image',
       'select_image': 'Select Image',
@@ -42,7 +42,7 @@ class LocalizationService {
       'info': 'Information',
     },
     'es': {
-      'app_title': 'AgroGuard AI By CoderPirate',
+      'app_title': 'CropDesk',
       'subtitle': 'Detección de Enfermedades de Cultivos Impulsada por IA y Asesoramiento Inteligente',
       'upload_image': 'Cargar Imagen',
       'select_image': 'Seleccionar Imagen',
@@ -80,7 +80,7 @@ class LocalizationService {
       'info': 'Información',
     },
     'hi': {
-      'app_title': 'AgroGuard AI By CoderPirate',
+      'app_title': 'CropDesk',
       'subtitle': 'AI-शक्तिचालित फसल रोग पहचान और स्मार्ट सलाह',
       'upload_image': 'छवि अपलोड करें',
       'select_image': 'छवि चुनें',

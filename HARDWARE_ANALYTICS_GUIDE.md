@@ -1,8 +1,8 @@
-# AgroGuard AI - Hardware Analytics & IoT Sensor Guide
+# CropDesk - Hardware Analytics & IoT Sensor Guide
 
 ## Overview
 
-The AgroGuard AI system includes comprehensive **demo hardware analytics** that simulates real-world IoT sensor data without requiring physical hardware. This prototype demonstrates how the system would work with actual sensors connected to fields.
+The CropDesk system includes comprehensive **demo hardware analytics** that simulates real-world IoT sensor data without requiring physical hardware. This prototype demonstrates how the system would work with actual sensors connected to fields.
 
 ## Table of Contents
 
@@ -925,10 +925,10 @@ A: See "Integration with Real Hardware" section above. Start with a single senso
 ## Support & Documentation
 
 For more information:
-- **Backend GitHub:** [AgroGuard AI Backend](https://github.com/your-repo)
-- **Flutter App GitHub:** [AgroGuard AI Mobile](https://github.com/your-repo)
+- **Backend GitHub:** [CropDesk Backend](https://github.com/your-repo)
+- **Flutter App GitHub:** [CropDesk Mobile](https://github.com/your-repo)
 - **API Documentation:** `/docs` endpoint
-- **Contact:** support@agroguard.ai
+- **Contact:** support@CropDesk.ai
 
 ---
 

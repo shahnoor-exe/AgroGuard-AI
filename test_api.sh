@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
-# AgroGuard AI - Backend API Testing Script
+# CropDesk - Backend API Testing Script
 # Quick reference for testing all API endpoints
 # Usage: ./test_api.sh
 
 API_URL="http://localhost:5000"
 ECHO_PREFIX="📌"
 
-echo "🌾 AgroGuard AI - API Testing Script"
+echo "🌾 CropDesk - API Testing Script"
 echo "======================================"
 echo ""
 

@@ -8,11 +8,11 @@ import 'screens/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const AgroGuardAI());
+  runApp(const CropDeskApp());
 }
 
-class AgroGuardAI extends StatelessWidget {
-  const AgroGuardAI({Key? key}) : super(key: key);
+class CropDeskApp extends StatelessWidget {
+  const CropDeskApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) => MultiProvider(
@@ -25,7 +25,7 @@ class AgroGuardAI extends StatelessWidget {
       ],
       child: Consumer<SettingsProvider>(
         builder: (context, settingsProvider, _) => MaterialApp(
-            title: 'AgroGuard AI By CoderPirate',
+            title: 'CropDesk',
             debugShowCheckedModeBanner: false,
             themeMode: settingsProvider.themeMode,
             theme: _buildLightTheme(),

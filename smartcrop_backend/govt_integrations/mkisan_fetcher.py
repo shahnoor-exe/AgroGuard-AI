@@ -161,7 +161,7 @@ def _try_fetch_pib_rss():
     advisories = []
     if not requests:
         return advisories
-    headers = {'User-Agent': 'AgroGuard-AI/1.0 (Agricultural Decision Support)'}
+    headers = {'User-Agent': 'CropDesk/1.0 (Agricultural Decision Support)'}
 
     try:
         resp = requests.get(PIB_RSS_URL, headers=headers, timeout=10)
