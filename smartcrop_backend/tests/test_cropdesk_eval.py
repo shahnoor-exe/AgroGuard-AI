@@ -371,3 +371,80 @@ def test_on_demand_tts_speak_all_supported_languages():
             wav = client.get(audio_url)
             assert wav.status_code == 200
             assert len(wav.content) > 1000
+
+
+def test_multi_role_registration_login_and_permissions():
+    import uuid
+
+    with TestClient(app) as client:
+        # 1. Roles directory returns all 6 agricultural posts cleanly localized
+        roles_en = client.get("/api/v1/auth/roles?lang=en")
+        assert roles_en.status_code == 200
+        role_ids = [r["id"] for r in roles_en.json()["roles"]]
+        for expected in ("farmer", "field_coordinator", "officer", "agronomist", "scientist", "admin"):
+            assert expected in role_ids
+
+        roles_hi = client.get("/api/v1/auth/roles?lang=hi").json()["roles"]
+        for r in roles_hi:
+            _assert_no_latin_words(r["label"], f"role[{r['id']}].label")
+            _assert_no_latin_words(r["demo_name"], f"role[{r['id']}].demo_name")
+
+        # 2. Seeded roles can authenticate
+        for uname, pw in (
+            ("coordinator", "coord123"),
+            ("agronomist", "agro123"),
+            ("scientist", "sci123"),
+            ("admin", "admin123"),
+        ):
+            r = client.post("/api/v1/auth/login", json={"username": uname, "password": pw})
+            assert r.status_code == 200, f"Login failed for {uname}: {r.text}"
+
+        # 3. Real user registration works & rejects duplicate usernames
+        unique_user = f"agro_test_{uuid.uuid4().hex[:6]}"
+        reg = client.post(
+            "/api/v1/auth/register?lang=hi",
+            json={
+                "username": unique_user,
+                "password": "secret99",
+                "name": "Dr. Anita Deshmukh",
+                "role": "agronomist",
+                "preferred_lang": "hi",
+                "district": "Pune",
+            },
+        )
+        assert reg.status_code == 200, reg.text
+        reg_json = reg.json()
+        assert reg_json["user"]["username"] == unique_user
+        assert reg_json["user"]["role"] == "agronomist"
+        assert reg_json["access_token"]
+
+        dup = client.post(
+            "/api/v1/auth/register",
+            json={
+                "username": unique_user,
+                "password": "secret99",
+                "name": "Duplicate User",
+                "role": "farmer",
+            },
+        )
+        assert dup.status_code == 409
+
+        # 4. Login with newly registered account & invalid password returns 401
+        bad = client.post("/api/v1/auth/login", json={"username": unique_user, "password": "wrong"})
+        assert bad.status_code == 401
+        ok = client.post("/api/v1/auth/login", json={"username": unique_user, "password": "secret99"})
+        assert ok.status_code == 200
+
+        # 5. Field coordinator cannot approve (403), newly registered agronomist can inspect cases
+        coord_hdr = _auth_headers(client, "coordinator", "coord123")
+        agro_hdr = {"Authorization": f"Bearer {ok.json()['access_token']}"}
+        cases_res = client.get("/api/v1/cases", headers=agro_hdr)
+        assert cases_res.status_code == 200
+        if cases_res.json()["cases"]:
+            cid = cases_res.json()["cases"][0]["id"]
+            denied = client.post(
+                f"/api/v1/cases/{cid}/approve",
+                headers=coord_hdr,
+                json={"approved_advisory_en": "Test advisory text long enough"},
+            )
+            assert denied.status_code == 403

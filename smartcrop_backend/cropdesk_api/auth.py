@@ -60,10 +60,16 @@ def get_current_user(
     return UserOut(**dict(row))
 
 
+REVIEWER_ROLES = {"officer", "agronomist", "scientist", "admin"}
+
+
 def require_officer(user: UserOut = Depends(get_current_user)) -> UserOut:
-    if user.role != "officer":
+    if user.role not in REVIEWER_ROLES:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Extension Officer role required for this action",
+            detail="Reviewer / Extension Officer / Agronomist / Scientist / Admin role required for this action",
         )
     return user
+
+
+require_reviewer = require_officer

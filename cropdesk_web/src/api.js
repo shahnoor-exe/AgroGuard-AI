@@ -29,3 +29,14 @@ export async function demoLogin(username, password, lang = 'en') {
     body: JSON.stringify({ username, password }),
   });
 }
+
+export async function registerAccount(payload, lang = 'en') {
+  return apiRequest(`/api/v1/auth/register?lang=${encodeURIComponent(lang)}`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function fetchAuthRoles(lang = 'en') {
+  return apiRequest(`/api/v1/auth/roles?lang=${encodeURIComponent(lang)}`);
+}

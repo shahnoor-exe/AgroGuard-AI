@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .ai_provider import get_ai_provider
-from .auth import create_access_token, get_current_user, require_officer
+from .auth import REVIEWER_ROLES, create_access_token, get_current_user, require_officer
 from .case_service import (
     approve_case,
     ask_case,
@@ -24,7 +24,7 @@ from .case_service import (
     seed_demo_cases_if_needed,
 )
 from .config import settings
-from .db import get_db, init_db, verify_password
+from .db import ALLOWED_ROLES, _hash_password, get_db, init_db, utc_now_iso, verify_password
 from .legacy_router import router as legacy_router
 from .rag_service import rag_service
 from .schemas import (
@@ -35,10 +35,11 @@ from .schemas import (
     ClarifyCaseIn,
     LoginRequest,
     LoginResponse,
+    RegisterRequest,
     RequestReuploadIn,
     UserOut,
 )
-from .translations import translate_location
+from .translations import translate_location, translate_role
 from .tts_service import synthesize_text_on_demand
 
 
@@ -126,6 +127,75 @@ def auth_me(lang: str = "en", user: UserOut = Depends(get_current_user)):
         preferred_lang=user.preferred_lang,
         district=translate_location(user.district, lang),
     )
+
+
+@app.post("/api/v1/auth/register", response_model=LoginResponse)
+def register(payload: RegisterRequest, lang: str = "en"):
+    import uuid
+
+    uname = payload.username.strip().lower()
+    role = payload.role.strip().lower()
+    if role not in ALLOWED_ROLES:
+        raise HTTPException(status_code=400, detail=f"Unsupported role '{role}'. Allowed: {', '.join(ALLOWED_ROLES)}")
+
+    with get_db() as conn:
+        existing = conn.execute("SELECT id FROM users WHERE LOWER(username) = ?", (uname,)).fetchone()
+        if existing:
+            raise HTTPException(status_code=409, detail="Username is already registered")
+        uid = f"usr_{uuid.uuid4().hex[:10]}"
+        conn.execute(
+            """
+            INSERT INTO users (id, username, name, role, preferred_lang, district, password_hash, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                uid,
+                uname,
+                payload.name.strip(),
+                role,
+                payload.preferred_lang or lang,
+                payload.district.strip() or "Kolar, Karnataka",
+                _hash_password(payload.password),
+                utc_now_iso(),
+            ),
+        )
+
+    user = UserOut(
+        id=uid,
+        username=uname,
+        name=translate_location(payload.name.strip(), lang),
+        role=role,
+        preferred_lang=payload.preferred_lang or lang,
+        district=translate_location(payload.district.strip() or "Kolar, Karnataka", lang),
+    )
+    token = create_access_token(user)
+    return LoginResponse(access_token=token, user=user)
+
+
+@app.get("/api/v1/auth/roles")
+def list_auth_roles(lang: str = "en"):
+    demos = [
+        ("farmer", "farmer", "farmer123", "Ravi Kumar (Farmer)", "Kolar, Karnataka"),
+        ("field_coordinator", "coordinator", "coord123", "Lakshmi Devi (Field Coordinator)", "Mandya KVK Cluster"),
+        ("officer", "officer", "officer123", "Dr. Meera Rao (Extension Officer)", "UAS Bengaluru KVK"),
+        ("agronomist", "agronomist", "agro123", "Dr. Rajesh Sharma (Agronomist)", "ICAR-IIHR Bengaluru"),
+        ("scientist", "scientist", "sci123", "Dr. Kavita Nair (KVK Scientist)", "ICAR Regional Station"),
+        ("admin", "admin", "admin123", "Suresh Verma (System Admin)", "State Agriculture Directorate"),
+    ]
+    return {
+        "roles": [
+            {
+                "id": role_id,
+                "label": translate_role(role_id, lang),
+                "can_review": role_id in REVIEWER_ROLES,
+                "demo_username": uname,
+                "demo_password": pw,
+                "demo_name": translate_location(name, lang),
+                "demo_district": translate_location(dist, lang),
+            }
+            for role_id, uname, pw, name, dist in demos
+        ]
+    }
 
 
 @app.post("/api/v1/cases", response_model=CaseCardOut)

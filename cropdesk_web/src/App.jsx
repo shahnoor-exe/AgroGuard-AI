@@ -2,14 +2,32 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Sprout, ShieldCheck, BookOpen, Activity, Landmark, UserCheck,
   ClipboardList, Camera, Mic, Square, AlertTriangle, CheckCircle2, Send, FileText, Volume2, Video, HelpCircle,
+  Sun, Moon, LogIn, LogOut, UserPlus, X,
 } from 'lucide-react';
 import { LANGUAGES, t, translateStatus } from './i18n.js';
-import { apiRequest, demoLogin, mediaUrl } from './api.js';
+import { apiRequest, demoLogin, fetchAuthRoles, mediaUrl, registerAccount } from './api.js';
+
+const REVIEWER_ROLES = new Set(['officer', 'agronomist', 'scientist', 'admin']);
 
 export default function App() {
   const [lang, setLang] = useState('en');
+  const [theme, setTheme] = useState(() => localStorage.getItem('cropdesk_theme') || 'light');
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
+  const [token, setToken] = useState(() => localStorage.getItem('cropdesk_token') || null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authTab, setAuthTab] = useState('login');
+  const [authRoles, setAuthRoles] = useState([]);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [loginForm, setLoginForm] = useState({ username: '', password: '' });
+  const [regForm, setRegForm] = useState({
+    name: '',
+    username: '',
+    password: '',
+    role: 'farmer',
+    district: 'Kolar, Karnataka',
+    preferred_lang: 'en',
+  });
   const [tab, setTab] = useState('intake');
   const [health, setHealth] = useState(null);
   const [cases, setCases] = useState([]);
@@ -73,9 +91,14 @@ export default function App() {
 
   const loginAsRole = async (username, password, currentLang = lang) => {
     const res = await demoLogin(username, password, currentLang);
+    localStorage.setItem('cropdesk_token', res.access_token);
     setToken(res.access_token);
     setUser(res.user);
-    if (res.user.role === 'officer') {
+    setActiveCase(null);
+    setOfficerCase(null);
+    setAuthError('');
+    setAuthModalOpen(false);
+    if (REVIEWER_ROLES.has(res.user.role)) {
       setTab('officer');
     } else {
       setTab('intake');
@@ -83,8 +106,27 @@ export default function App() {
   };
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('cropdesk_theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
     apiRequest('/health').then(setHealth).catch(() => setHealth({ status: 'offline' }));
-    loginAsRole('farmer', 'farmer123', 'en').catch(() => {});
+    fetchAuthRoles('en').then((r) => setAuthRoles(r.roles || [])).catch(() => {});
+    const saved = localStorage.getItem('cropdesk_token');
+    if (saved) {
+      apiRequest('/api/v1/auth/me?lang=en', {}, saved)
+        .then((u) => {
+          setUser(u);
+          setToken(saved);
+        })
+        .catch(() => {
+          localStorage.removeItem('cropdesk_token');
+          loginAsRole('farmer', 'farmer123', 'en').catch(() => {});
+        });
+    } else {
+      loginAsRole('farmer', 'farmer123', 'en').catch(() => {});
+    }
   }, []);
 
   // Re-localize default form values & live backend entities whenever `lang` switches
@@ -98,6 +140,8 @@ export default function App() {
     if (!followupEdited) setFollowupNotes(t(lang, 'followupDefault'));
     if (!refQueryEdited) setRefQuery(t(lang, 'defaultRefQuery'));
     setSummaryAudioUrl(null);
+    setAskResult(null);
+    fetchAuthRoles(lang).then((r) => setAuthRoles(r.roles || [])).catch(() => {});
     setAskResult(null);
 
     if (token) {
@@ -187,12 +231,49 @@ export default function App() {
     setCropResult(res);
   };
 
-  const switchRole = () => {
-    if (user?.role === 'officer') {
-      loginAsRole('farmer', 'farmer123', lang);
-    } else {
-      loginAsRole('officer', 'officer123', lang);
+  const handleLoginSubmit = async (e) => {
+    e.preventDefault();
+    setAuthBusy(true);
+    setAuthError('');
+    try {
+      await loginAsRole(loginForm.username, loginForm.password, lang);
+    } catch (err) {
+      setAuthError(err.message);
+    } finally {
+      setAuthBusy(false);
     }
+  };
+
+  const handleRegisterSubmit = async (e) => {
+    e.preventDefault();
+    setAuthBusy(true);
+    setAuthError('');
+    try {
+      const res = await registerAccount({ ...regForm, preferred_lang: regForm.preferred_lang || lang }, lang);
+      localStorage.setItem('cropdesk_token', res.access_token);
+      setToken(res.access_token);
+      setUser(res.user);
+      setActiveCase(null);
+      setOfficerCase(null);
+      setAuthModalOpen(false);
+      setTab(REVIEWER_ROLES.has(res.user.role) ? 'officer' : 'intake');
+    } catch (err) {
+      setAuthError(err.message);
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('cropdesk_token');
+    setToken(null);
+    setUser(null);
+    setCases([]);
+    setActiveCase(null);
+    setOfficerCase(null);
+    setTab('intake');
+    setAuthTab('login');
+    setAuthModalOpen(true);
   };
 
   const handleImageSelect = (e) => {
@@ -408,6 +489,8 @@ export default function App() {
   const displayedAdvisoryText = localizedView?.localized_text || activeCase?.approved_advisory_localized;
   const displayedAudioUrl = localizedView?.advisory_audio_url || activeCase?.advisory_audio_url;
 
+  const isReviewer = REVIEWER_ROLES.has(user?.role);
+
   return (
     <div>
       <header className="topbar">
@@ -426,6 +509,16 @@ export default function App() {
             </span>
           )}
 
+          <button
+            type="button"
+            className="btn btn-light"
+            data-testid="theme-toggle-btn"
+            onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+          >
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            {t(lang, theme === 'dark' ? 'themeLight' : 'themeDark')}
+          </button>
+
           <select
             aria-label="Language"
             data-testid="lang-select"
@@ -439,16 +532,23 @@ export default function App() {
             ))}
           </select>
 
-          {user && (
-            <button
-              className="btn btn-light"
-              data-testid="role-switch-btn"
-              onClick={switchRole}
-            >
-              <UserCheck size={16} />
-              {user.role === 'officer' ? t(lang, 'roleOfficer') : t(lang, 'roleFarmer')} · {t(lang, 'switchDemo')}
-            </button>
-          )}
+          <button
+            type="button"
+            className="btn btn-light"
+            data-testid="auth-modal-btn"
+            onClick={() => {
+              setAuthError('');
+              setRegForm((prev) => ({
+                ...prev,
+                district: prev.district === 'Kolar, Karnataka' ? t(lang, 'defaultDistrict') : prev.district,
+                preferred_lang: lang,
+              }));
+              setAuthModalOpen(true);
+            }}
+          >
+            {user ? <UserCheck size={16} /> : <LogIn size={16} />}
+            {user ? `${t(lang, `role_${user.role}`)} · ${t(lang, 'accountBtn')}` : t(lang, 'accountBtn')}
+          </button>
         </div>
       </header>
 
@@ -459,7 +559,7 @@ export default function App() {
         <button className={`tab-btn ${tab === 'cases' ? 'active' : ''}`} onClick={() => setTab('cases')}>
           <ClipboardList size={15} /> {t(lang, 'navCases')} ({cases.length})
         </button>
-        {user?.role === 'officer' && (
+        {isReviewer && (
           <button className={`tab-btn ${tab === 'officer' ? 'active' : ''}`} onClick={() => setTab('officer')}>
             <ShieldCheck size={15} /> {t(lang, 'navOfficer')}
           </button>
@@ -479,11 +579,19 @@ export default function App() {
       </nav>
 
       <main className="container">
-        <div className="card" style={{ borderLeft: '4px solid var(--primary)' }}>
-          <h2 style={{ fontSize: '1.15rem', marginBottom: 4 }}>{t(lang, 'welcomeTitle')}</h2>
-          <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
-            {t(lang, 'welcomeSub')} {user ? `— ${t(lang, 'signedInAs')}: ${user.name} (${user.district})` : ''}
-          </p>
+        <div className="card" style={{ borderLeft: '4px solid var(--primary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+          <div>
+            <h2 style={{ fontSize: '1.15rem', marginBottom: 4 }}>{t(lang, 'welcomeTitle')}</h2>
+            <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
+              {t(lang, 'welcomeSub')}{' '}
+              {user ? `— ${t(lang, 'signedInAs')}: ${user.name} (${user.district})` : `— ${t(lang, 'signedOutNotice')}`}
+            </p>
+          </div>
+          {user && (
+            <button type="button" className="btn btn-outline" data-testid="logout-btn" onClick={handleLogout}>
+              <LogOut size={15} /> {t(lang, 'logoutBtn')}
+            </button>
+          )}
         </div>
 
         {tab === 'intake' && (
@@ -628,7 +736,7 @@ export default function App() {
                 />
               </div>
               {intakeError && (
-                <div className="card" style={{ background: '#fee2e2', color: '#991b1b', padding: 10 }}>
+                <div className="card alert-red" style={{ padding: 10 }}>
                   {intakeError}
                 </div>
               )}
@@ -691,11 +799,11 @@ export default function App() {
                   )}
 
                   {activeCase.escalation_reasons?.length > 0 && (
-                    <div className="card" style={{ background: '#fee2e2', borderColor: '#fca5a5', marginTop: 12 }} data-testid="escalation-banner">
-                      <strong style={{ color: '#991b1b', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div className="card alert-red" style={{ marginTop: 12 }} data-testid="escalation-banner">
+                      <strong style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <AlertTriangle size={16} /> {t(lang, 'escalatedBanner')}
                       </strong>
-                      <div style={{ fontSize: '0.85rem', color: '#7f1d1d', marginTop: 4 }}>
+                      <div style={{ fontSize: '0.85rem', marginTop: 4 }}>
                         {t(lang, 'reasonsLabel')}: {activeCase.escalation_reasons.join('; ')}
                       </div>
                     </div>
@@ -729,7 +837,7 @@ export default function App() {
                           <li key={idx}>{s}</li>
                         ))}
                       </ul>
-                      <p style={{ marginTop: 6, color: '#92400e', fontSize: '0.8rem' }}>
+                      <p className="ppe-text" style={{ marginTop: 6, fontSize: '0.8rem' }}>
                         {activeCase.visible_symptoms?.uncertainty_note}
                       </p>
                     </div>
@@ -737,8 +845,8 @@ export default function App() {
                 </div>
 
                 {activeCase.assistant_questions?.length > 0 && (
-                  <div className="card" style={{ background: '#eff6ff', borderColor: '#bfdbfe' }} data-testid="assistant-questions-panel">
-                    <h4 style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#1e40af', marginBottom: 8 }}>
+                  <div className="card alert-blue" data-testid="assistant-questions-panel">
+                    <h4 style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                       <HelpCircle size={17} /> {t(lang, 'assistantQuestionsTitle')}
                     </h4>
                     <ul style={{ paddingLeft: 18, marginBottom: 10, fontSize: '0.86rem' }}>
@@ -762,11 +870,11 @@ export default function App() {
                 )}
 
                 {displayedAdvisoryText && activeCase.status === 'APPROVED' && (
-                  <div className="card" style={{ background: '#dcfce7', borderColor: '#86efac' }} data-testid="approved-advisory-panel">
-                    <h4 style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#166534', marginBottom: 8 }}>
+                  <div className="card alert-green" data-testid="approved-advisory-panel">
+                    <h4 style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                       <CheckCircle2 size={18} /> {t(lang, 'approvedAdvisoryTitle')}
                     </h4>
-                    <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: '0.88rem', color: '#14532d' }}>
+                    <pre style={{ whiteSpace: 'pre-wrap', fontFamily: 'inherit', fontSize: '0.88rem' }}>
                       {displayedAdvisoryText}
                     </pre>
                     {displayedAudioUrl && (
@@ -778,7 +886,7 @@ export default function App() {
                       </div>
                     )}
                     {activeCase.officer_notes && (
-                      <p style={{ fontSize: '0.8rem', marginTop: 6, color: '#166534' }}>
+                      <p style={{ fontSize: '0.8rem', marginTop: 6 }}>
                         <strong>{t(lang, 'officerNoteLabel')}:</strong> {activeCase.officer_notes}
                       </p>
                     )}
@@ -786,8 +894,8 @@ export default function App() {
                 )}
 
                 {activeCase.status === 'REUPLOAD_REQUESTED' && (
-                  <div className="card" style={{ background: '#fef3c7', borderColor: '#fcd34d' }}>
-                    <strong style={{ color: '#92400e' }}>{t(lang, 'reuploadPromptTitle')}:</strong>
+                  <div className="card alert-amber">
+                    <strong>{t(lang, 'reuploadPromptTitle')}:</strong>
                     <p style={{ fontSize: '0.86rem', marginTop: 4 }}>{activeCase.officer_notes}</p>
                   </div>
                 )}
@@ -810,15 +918,15 @@ export default function App() {
                           <strong>{t(lang, 'contextEvidence')}:</strong> {c.supporting_context_evidence.join('; ')}
                         </div>
                         {c.citations?.[0] && (
-                          <div style={{ fontSize: '0.8rem', marginTop: 6, color: 'var(--primary-dark)' }}>
+                          <div className="citation-text" style={{ fontSize: '0.8rem', marginTop: 6 }}>
                             <FileText size={13} style={{ verticalAlign: 'middle' }} />{' '}
                             <strong>{t(lang, 'citationLabel')}:</strong> {c.citations[0].source_org} — {c.citations[0].section_or_page}
                           </div>
                         )}
-                        <div style={{ fontSize: '0.8rem', color: '#92400e', marginTop: 4 }}>
+                        <div className="ppe-text" style={{ fontSize: '0.8rem', marginTop: 4 }}>
                           <strong>{t(lang, 'ppeLabel')}:</strong> {c.ppe_instructions}
                         </div>
-                        <div style={{ fontSize: '0.8rem', color: '#991b1b', marginTop: 2 }}>
+                        <div className="phi-text" style={{ fontSize: '0.8rem', marginTop: 2 }}>
                           <strong>{t(lang, 'phiLabel')}:</strong> {c.waiting_period_phi}
                         </div>
                       </div>
@@ -842,13 +950,9 @@ export default function App() {
                   </form>
                   {askResult && (
                     <div
-                      className="card"
+                      className={`card ${askResult.refused ? 'alert-amber' : 'alert-green'}`}
                       data-testid="case-ask-result"
-                      style={{
-                        marginTop: 10,
-                        marginBottom: 0,
-                        background: askResult.refused ? '#fef3c7' : '#dcfce7',
-                      }}
+                      style={{ marginTop: 10, marginBottom: 0 }}
                     >
                       <strong>{askResult.refused ? t(lang, 'guardrailActive') : t(lang, 'groundedAnswer')}</strong>
                       <p style={{ marginTop: 4, fontSize: '0.88rem', whiteSpace: 'pre-wrap' }}>{askResult.answer}</p>
@@ -1079,10 +1183,10 @@ export default function App() {
                   <div style={{ fontSize: '0.82rem' }}>
                     <strong>{t(lang, 'approvedInterventions')}:</strong> {(r.approved_chemicals_and_doses || []).join(' | ')}
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: '#92400e', marginTop: 6 }}>
+                  <div className="ppe-text" style={{ fontSize: '0.82rem', marginTop: 6 }}>
                     <strong>{t(lang, 'ppeLabel')}:</strong> {r.ppe_instructions}
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: '#991b1b', marginTop: 4 }}>
+                  <div className="phi-text" style={{ fontSize: '0.82rem', marginTop: 4 }}>
                     <strong>{t(lang, 'phiLabel')}:</strong> {r.waiting_period_phi}
                   </div>
                 </div>
@@ -1180,6 +1284,172 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {authModalOpen && (
+        <div className="modal-backdrop" data-testid="auth-modal">
+          <div className="modal-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+              <h3 style={{ fontSize: '1.1rem' }}>{t(lang, 'authModalTitle')}</h3>
+              <button
+                type="button"
+                className="btn btn-outline"
+                style={{ padding: '5px 10px' }}
+                data-testid="auth-close-btn"
+                onClick={() => setAuthModalOpen(false)}
+              >
+                <X size={16} /> {t(lang, 'closeBtn')}
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
+              <button
+                type="button"
+                className={`tab-btn ${authTab === 'login' ? 'active' : ''}`}
+                data-testid="auth-tab-login"
+                onClick={() => { setAuthTab('login'); setAuthError(''); }}
+              >
+                <LogIn size={14} /> {t(lang, 'signInTab')}
+              </button>
+              <button
+                type="button"
+                className={`tab-btn ${authTab === 'register' ? 'active' : ''}`}
+                data-testid="auth-tab-register"
+                onClick={() => { setAuthTab('register'); setAuthError(''); }}
+              >
+                <UserPlus size={14} /> {t(lang, 'registerTab')}
+              </button>
+            </div>
+
+            {authError && (
+              <div className="card alert-red" style={{ padding: 10, marginBottom: 12 }} data-testid="auth-error">
+                {authError}
+              </div>
+            )}
+
+            {authTab === 'login' ? (
+              <form onSubmit={handleLoginSubmit}>
+                <div className="grid-2">
+                  <div className="form-group">
+                    <label className="field-label">{t(lang, 'usernameLabel')}</label>
+                    <input
+                      required
+                      data-testid="login-username-input"
+                      value={loginForm.username}
+                      onChange={(e) => setLoginForm({ ...loginForm, username: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="field-label">{t(lang, 'passwordLabel')}</label>
+                    <input
+                      required
+                      type="password"
+                      data-testid="login-password-input"
+                      value={loginForm.password}
+                      onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
+                    />
+                  </div>
+                </div>
+                <button className="btn btn-primary" type="submit" disabled={authBusy} data-testid="login-submit-btn">
+                  <LogIn size={15} /> {t(lang, 'loginSubmitBtn')}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleRegisterSubmit}>
+                <div className="grid-2">
+                  <div className="form-group">
+                    <label className="field-label">{t(lang, 'fullNameLabel')}</label>
+                    <input
+                      required
+                      data-testid="reg-name-input"
+                      value={regForm.name}
+                      onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="field-label">{t(lang, 'selectRoleLabel')}</label>
+                    <select
+                      data-testid="reg-role-select"
+                      value={regForm.role}
+                      onChange={(e) => setRegForm({ ...regForm, role: e.target.value })}
+                    >
+                      {['farmer', 'field_coordinator', 'officer', 'agronomist', 'scientist', 'admin'].map((r) => (
+                        <option key={r} value={r}>{t(lang, `role_${r}`)}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label className="field-label">{t(lang, 'usernameLabel')}</label>
+                    <input
+                      required
+                      data-testid="reg-username-input"
+                      value={regForm.username}
+                      onChange={(e) => setRegForm({ ...regForm, username: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="field-label">{t(lang, 'passwordLabel')}</label>
+                    <input
+                      required
+                      type="password"
+                      minLength={4}
+                      data-testid="reg-password-input"
+                      value={regForm.password}
+                      onChange={(e) => setRegForm({ ...regForm, password: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="field-label">{t(lang, 'districtLabel')}</label>
+                    <input
+                      data-testid="reg-district-input"
+                      value={regForm.district}
+                      onChange={(e) => setRegForm({ ...regForm, district: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="field-label">{t(lang, 'preferredLangLabel')}</label>
+                    <select
+                      data-testid="reg-lang-select"
+                      value={regForm.preferred_lang}
+                      onChange={(e) => setRegForm({ ...regForm, preferred_lang: e.target.value })}
+                    >
+                      {LANGUAGES.map((l) => (
+                        <option key={l.code} value={l.code}>{l.native}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <button className="btn btn-primary" type="submit" disabled={authBusy} data-testid="reg-submit-btn">
+                  <UserPlus size={15} /> {t(lang, 'registerSubmitBtn')}
+                </button>
+              </form>
+            )}
+
+            <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '18px 0' }} />
+            <h4 style={{ fontSize: '0.92rem', marginBottom: 10 }}>{t(lang, 'quickDemoTitle')}</h4>
+            <div className="role-chip-grid" data-testid="demo-roles-grid">
+              {authRoles.map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  className={`role-chip ${user?.role === r.id ? 'active' : ''}`}
+                  data-testid={`quick-role-${r.id}`}
+                  onClick={() => loginAsRole(r.demo_username, r.demo_password, lang)}
+                >
+                  <div style={{ fontWeight: 700, fontSize: '0.86rem' }}>{r.label}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: 2 }}>
+                    {r.demo_name}
+                  </div>
+                  <div style={{ marginTop: 4 }}>
+                    <span className={`badge ${r.can_review ? 'badge-blue' : 'badge-green'}`}>
+                      {r.can_review ? t(lang, 'roleReviewerTag') : t(lang, 'roleFieldTag')}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

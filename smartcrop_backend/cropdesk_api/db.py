@@ -12,6 +12,9 @@ from typing import Any, Dict, Optional
 from .config import settings
 
 
+ALLOWED_ROLES = ("farmer", "field_coordinator", "officer", "agronomist", "scientist", "admin")
+
+
 def _hash_password(password: str, salt: Optional[str] = None) -> str:
     salt = salt or secrets.token_hex(16)
     digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000).hex()
@@ -54,7 +57,7 @@ def init_db() -> None:
                 id TEXT PRIMARY KEY,
                 username TEXT UNIQUE NOT NULL,
                 name TEXT NOT NULL,
-                role TEXT CHECK(role IN ('farmer', 'officer')) NOT NULL,
+                role TEXT CHECK(role IN ('farmer', 'field_coordinator', 'officer', 'agronomist', 'scientist', 'admin')) NOT NULL,
                 preferred_lang TEXT DEFAULT 'kn',
                 district TEXT DEFAULT 'Bengaluru Rural',
                 password_hash TEXT NOT NULL,
@@ -133,11 +136,38 @@ def init_db() -> None:
         if "assistant_questions_json" not in existing_cols:
             conn.execute("ALTER TABLE cases ADD COLUMN assistant_questions_json TEXT DEFAULT '[]'")
 
-        # Seed default Farmer & Extension Officer accounts if missing
+        # Migrate legacy users table CHECK constraint if upgrading an existing DB
+        user_ddl = conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").fetchone()
+        if user_ddl and "'agronomist'" not in (user_ddl["sql"] or ""):
+            conn.execute("PRAGMA foreign_keys=OFF;")
+            conn.executescript(
+                """
+                CREATE TABLE users_new (
+                    id TEXT PRIMARY KEY,
+                    username TEXT UNIQUE NOT NULL,
+                    name TEXT NOT NULL,
+                    role TEXT CHECK(role IN ('farmer', 'field_coordinator', 'officer', 'agronomist', 'scientist', 'admin')) NOT NULL,
+                    preferred_lang TEXT DEFAULT 'kn',
+                    district TEXT DEFAULT 'Bengaluru Rural',
+                    password_hash TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                INSERT INTO users_new SELECT id, username, name, role, preferred_lang, district, password_hash, created_at FROM users;
+                DROP TABLE users;
+                ALTER TABLE users_new RENAME TO users;
+                """
+            )
+            conn.execute("PRAGMA foreign_keys=ON;")
+
+        # Seed default accounts across all agricultural posts/roles if missing
         now = utc_now_iso()
         seed_users = [
             ("usr_farmer_ravi", "farmer", "Ravi Kumar (Farmer)", "farmer", "kn", "Kolar, Karnataka", "farmer123"),
+            ("usr_coord_lakshmi", "coordinator", "Lakshmi Devi (Field Coordinator)", "field_coordinator", "kn", "Mandya KVK Cluster", "coord123"),
             ("usr_officer_meera", "officer", "Dr. Meera Rao (Extension Officer)", "officer", "en", "UAS Bengaluru KVK", "officer123"),
+            ("usr_agro_rajesh", "agronomist", "Dr. Rajesh Sharma (Agronomist)", "agronomist", "hi", "ICAR-IIHR Bengaluru", "agro123"),
+            ("usr_sci_kavita", "scientist", "Dr. Kavita Nair (KVK Scientist)", "scientist", "en", "ICAR Regional Station", "sci123"),
+            ("usr_admin_suresh", "admin", "Suresh Verma (System Admin)", "admin", "en", "State Agriculture Directorate", "admin123"),
         ]
         for uid, uname, name, role, lang, district, raw_pw in seed_users:
             existing = conn.execute("SELECT id FROM users WHERE id = ?", (uid,)).fetchone()

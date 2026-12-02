@@ -9,6 +9,15 @@ class LoginRequest(BaseModel):
     password: str = Field(..., examples=["farmer123", "officer123"])
 
 
+class RegisterRequest(BaseModel):
+    username: str = Field(..., min_length=3, max_length=40)
+    password: str = Field(..., min_length=4, max_length=128)
+    name: str = Field(..., min_length=2, max_length=100)
+    role: str = Field(default="farmer")
+    preferred_lang: str = Field(default="en")
+    district: str = Field(default="Kolar, Karnataka")
+
+
 class UserOut(BaseModel):
     id: str
     username: str
