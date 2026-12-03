@@ -28,15 +28,25 @@ def _score_cause_alignment(
     context_ev: List[str] = []
 
     disease = doc.get("disease_or_issue", "").lower()
+    doc_crop = doc.get("crop", "").lower()
     weather_text = " ".join(context.get("weather_events", [])).lower()
     obs_text = " ".join(context.get("farmer_observations", [])).lower()
     yellow = symptoms.get("yellow_pct", 0.0)
     brown = symptoms.get("brown_pct", 0.0)
+    orange_rust = symptoms.get("orange_rust_pct", 0.0)
     dark = symptoms.get("dark_pct", 0.0)
     white = symptoms.get("white_pct", 0.0)
     spots = symptoms.get("spot_count", 0)
+    elongated = symptoms.get("elongated_spots", 0)
+    spindle = symptoms.get("spindle_spots", 0)
+    large_patches = symptoms.get("large_patch_count", 0)
+    vis_crops = [c.lower() for c in symptoms.get("predicted_visual_crops", [])]
 
     base = 0.48 + min(0.18, rrf_score * 4.5)
+    if vis_crops and doc_crop == vis_crops[0]:
+        base += 0.09
+    elif vis_crops and doc_crop in vis_crops[:2]:
+        base += 0.04
 
     # Visual alignment across all 7 supported crops
     if "early blight" in disease:
@@ -47,31 +57,31 @@ def _score_cause_alignment(
             base += 0.08
             visual_ev.append(f"Yellow halo/chlorosis ({yellow:.1f}%)")
     elif "late blight" in disease:
-        if dark > 4.0 or brown > 4.0:
-            base += 0.10
+        if dark > 4.0 or brown > 4.0 or large_patches >= 1:
+            base += 0.12
             visual_ev.append(f"Dark/water-soaked lesion regions ({dark:.1f}% dark, {brown:.1f}% brown)")
         if white > 3.0:
             base += 0.08
             visual_ev.append(f"Pale/whitish sporulation zones ({white:.1f}%)")
     elif "bacterial" in disease or "septoria" in disease or "anthracnose" in disease:
-        if spots >= 4 and (brown > 2.5 or yellow > 2.5):
+        if spots >= 4 and (brown > 2.5 or yellow > 2.5 or dark > 2.0):
             base += 0.12
             visual_ev.append(f"Discrete yellow-brown spots ({spots} lesions)")
     elif "blast" in disease:
-        if brown > 2.5 or white > 2.0 or spots >= 3:
-            base += 0.14
+        if spindle >= 2 or brown > 2.5 or white > 2.0 or spots >= 3:
+            base += 0.15
             visual_ev.append(f"Diamond/spindle grey-brown leaf lesions ({spots} spots)")
     elif "rust" in disease:
-        if yellow > 3.0 or brown > 2.5:
-            base += 0.15
+        if orange_rust >= 2.0 or elongated >= 2 or yellow > 3.0 or brown > 2.5:
+            base += 0.16
             visual_ev.append(f"Yellow-orange stripe pustules ({yellow:.1f}% yellow, {brown:.1f}% brown)")
     elif "powdery mildew" in disease:
         if white > 3.5:
-            base += 0.16
+            base += 0.18
             visual_ev.append(f"Ash-white powdery coating on leaves ({white:.1f}% white)")
     elif "northern corn" in disease:
-        if brown > 3.0 or dark > 2.5:
-            base += 0.13
+        if elongated >= 1 or brown > 3.0 or dark > 2.5:
+            base += 0.14
             visual_ev.append(f"Elongated tan-brown blight lesions ({brown:.1f}% brown)")
     elif "leaf curl" in disease:
         if yellow > 5.0 and brown < 4.0:
@@ -141,12 +151,14 @@ def evaluate_case_and_safety(
             },
         }
 
-    # 2. Check crop coverage in verified ICAR/SAU corpus
+    # 2. Check crop coverage in verified ICAR/SAU corpus (allow 'Auto' cross-crop visual RAG)
     supported_crops = {"tomato", "potato", "rice", "wheat", "maize", "chilli", "grape"}
-    if crop.lower() not in supported_crops:
+    is_auto_crop = crop.lower() in ("auto", "unknown", "")
+    if not is_auto_crop and crop.lower() not in supported_crops:
         escalation_reasons.append(f"UNSUPPORTED_CROP_FOR_AUTONOMOUS_RAG:{crop}")
         return {
             "status": "ESCALATED",
+            "resolved_crop": crop,
             "confidence_score": 0.25,
             "escalation_reasons": escalation_reasons,
             "assistant_questions": [
@@ -161,31 +173,37 @@ def evaluate_case_and_safety(
             },
         }
 
-    # 3. Hybrid RAG Retrieval
+    # 3. Hybrid RAG Retrieval (filtered by crop when known, cross-crop when Auto)
+    vis_crop_hints = " ".join(symptoms.get("predicted_visual_crops", [])[:2]) if is_auto_crop else crop
     query = " ".join(
         [
-            crop,
+            vis_crop_hints,
             context.get("growth_stage", ""),
             " ".join(context.get("weather_events", [])),
             " ".join(symptoms.get("symptom_descriptions", [])),
             " ".join(context.get("farmer_observations", [])),
         ]
     )
-    hits = rag_service.search(query=query, crop=crop, top_k=4)
+    hits = rag_service.search(
+        query=query,
+        crop=None if is_auto_crop else crop,
+        top_k=10 if is_auto_crop else 4,
+    )
 
     if not hits:
         escalation_reasons.append("NO_GROUNDED_REFERENCE_FOUND")
         return {
             "status": "ESCALATED",
+            "resolved_crop": crop,
             "confidence_score": 0.0,
             "escalation_reasons": escalation_reasons,
             "possible_causes": [],
             "safety_metadata": {"autonomous_advice_blocked": True},
         }
 
-    # 4. Build 1-3 Possible Causes strictly from retrieved docs
-    scored_causes: List[PossibleCauseOut] = []
-    for hit in hits[:3]:
+    # 4. Build 1-3 Possible Causes strictly from retrieved docs (re-ranked by visual + context alignment)
+    scored_pairs: List[Tuple[PossibleCauseOut, str]] = []
+    for hit in hits:
         doc = hit["doc"]
         conf, vis_ev, ctx_ev = _score_cause_alignment(doc, symptoms, context, hit["rrf_score"])
         cite = CitationOut(
@@ -196,25 +214,31 @@ def evaluate_case_and_safety(
             section_or_page=doc["section_or_page"],
             verbatim_quote=doc["verbatim_quote"],
         )
-        scored_causes.append(
-            PossibleCauseOut(
-                cause_name=doc["disease_or_issue"],
-                pathogen_or_factor=doc["pathogen_or_factor"],
-                likelihood_rank=1,
-                confidence=conf,
-                supporting_visual_evidence=vis_ev,
-                supporting_context_evidence=ctx_ev,
-                recommended_actions=doc.get("cultural_controls", []) + doc.get("approved_chemicals_and_doses", []),
-                approved_chemicals=doc.get("approved_chemicals_and_doses", []),
-                ppe_instructions=doc.get("ppe_instructions", ""),
-                waiting_period_phi=doc.get("waiting_period_phi", ""),
-                citations=[cite],
+        scored_pairs.append(
+            (
+                PossibleCauseOut(
+                    cause_name=doc["disease_or_issue"],
+                    pathogen_or_factor=doc["pathogen_or_factor"],
+                    likelihood_rank=1,
+                    confidence=conf,
+                    supporting_visual_evidence=vis_ev,
+                    supporting_context_evidence=ctx_ev,
+                    recommended_actions=doc.get("cultural_controls", []) + doc.get("approved_chemicals_and_doses", []),
+                    approved_chemicals=doc.get("approved_chemicals_and_doses", []),
+                    ppe_instructions=doc.get("ppe_instructions", ""),
+                    waiting_period_phi=doc.get("waiting_period_phi", ""),
+                    citations=[cite],
+                ),
+                doc["crop"],
             )
         )
 
-    scored_causes.sort(key=lambda c: c.confidence, reverse=True)
+    scored_pairs.sort(key=lambda item: item[0].confidence, reverse=True)
+    top_pairs = scored_pairs[:3]
+    scored_causes = [p[0] for p in top_pairs]
     for idx, c in enumerate(scored_causes, 1):
         c.likelihood_rank = idx
+    resolved_crop = top_pairs[0][1] if is_auto_crop else crop
 
     top_conf = scored_causes[0].confidence
     margin = (scored_causes[0].confidence - scored_causes[1].confidence) if len(scored_causes) > 1 else 1.0
@@ -229,6 +253,8 @@ def evaluate_case_and_safety(
 
     # 6. Assistant Clarification Questions (canonical keys localized per UI language)
     assistant_questions: List[str] = []
+    if is_auto_crop:
+        assistant_questions.append("ask_confirm_crop")
     if not context.get("crop_age_days"):
         assistant_questions.append("ask_crop_age")
     if not context.get("weather_events"):
@@ -240,6 +266,7 @@ def evaluate_case_and_safety(
 
     return {
         "status": status,
+        "resolved_crop": resolved_crop,
         "confidence_score": top_conf,
         "escalation_reasons": escalation_reasons,
         "assistant_questions": assistant_questions[:3],

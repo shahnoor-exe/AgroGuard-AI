@@ -154,12 +154,18 @@ def create_multimodal_case(
         district=district or user.district,
         farmer_notes=farmer_notes,
         transcript_en=transcript_en,
+        transcript_native=transcript_native,
+        image_filename=image_filename,
+        video_filename=video_filename,
+        symptoms=symptoms,
     )
 
     safety_res = evaluate_case_and_safety(quality=quality, symptoms=symptoms, context=context)
+    resolved_crop = safety_res.get("resolved_crop") or context["crop_type"]
+    context["crop_type"] = resolved_crop
     provider = get_ai_provider()
     draft_summary = provider.synthesize_case_summary(
-        crop=context["crop_type"],
+        crop=resolved_crop,
         symptoms=symptoms,
         context=context,
         causes=safety_res["possible_causes"],
@@ -323,10 +329,14 @@ def clarify_case(case_id: str, user: UserOut, payload: ClarifyCaseIn) -> Optiona
         district=row["district"],
         farmer_notes=merged_notes,
         transcript_en=row["transcript_en"],
+        transcript_native=row["transcript_native"],
+        symptoms=symptoms,
     )
     safety_res = evaluate_case_and_safety(quality=quality, symptoms=symptoms, context=context)
+    resolved_crop = safety_res.get("resolved_crop") or context["crop_type"]
+    context["crop_type"] = resolved_crop
     draft_summary = get_ai_provider().synthesize_case_summary(
-        crop=context["crop_type"],
+        crop=resolved_crop,
         symptoms=symptoms,
         context=context,
         causes=safety_res["possible_causes"],
@@ -337,7 +347,8 @@ def clarify_case(case_id: str, user: UserOut, payload: ClarifyCaseIn) -> Optiona
         conn.execute(
             """
             UPDATE cases
-            SET crop_age_days = ?,
+            SET crop_type = ?,
+                crop_age_days = ?,
                 growth_stage = ?,
                 farmer_notes = ?,
                 weather_context_json = ?,
@@ -352,6 +363,7 @@ def clarify_case(case_id: str, user: UserOut, payload: ClarifyCaseIn) -> Optiona
             WHERE id = ?
             """,
             (
+                resolved_crop,
                 context["crop_age_days"],
                 context["growth_stage"],
                 merged_notes,

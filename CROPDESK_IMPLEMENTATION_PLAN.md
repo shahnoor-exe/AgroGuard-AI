@@ -1,6 +1,6 @@
 # CropDesk — Current Project Status, Gap Analysis & Free Open-Source Technical/Architectural Plan
 
-> **Repository:** `C:\Users\laska\.gemini\antigravity\scratch\CropDesk` (cloned from `https://github.com/shahnoor-exe/AgroGuard-AI`, commit `bcc9ed9`, rebranded to **CropDesk**)  
+> **Repository:** `C:\Users\laska\.gemini\antigravity\scratch\CropDesk` (**CropDesk** — upgraded production architecture)  
 > **Target:** Problem Statement 19 — **CROPDESK: AI-Powered Crop Advisory and Case Management Assistant**
 
 ---

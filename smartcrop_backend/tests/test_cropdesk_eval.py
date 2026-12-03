@@ -448,3 +448,67 @@ def test_multi_role_registration_login_and_permissions():
                 json={"approved_advisory_en": "Test advisory text long enough"},
             )
             assert denied.status_code == 403
+
+
+def test_auto_detect_potato_wheat_grape_and_override():
+    potato_img = FIXTURES / "potato_blight_clear.jpg"
+    wheat_img = FIXTURES / "wheat_rust_clear.jpg"
+    grape_img = FIXTURES / "grape_mildew_clear.jpg"
+    assert potato_img.exists() and wheat_img.exists() and grape_img.exists()
+
+    with TestClient(app) as client:
+        farmer_hdrs = _auth_headers(client, "farmer", "farmer123", lang="en")
+
+        # (a) Potato upload with crop_type="Auto" and empty notes/weather -> Potato + ICAR-CPRI-POT-*
+        with open(potato_img, "rb") as pf:
+            pot_res = client.post(
+                "/api/v1/cases",
+                headers=farmer_hdrs,
+                files={"image": ("potato_blight_clear.jpg", pf, "image/jpeg")},
+                data={"crop_type": "Auto", "language": "en"},
+            )
+        assert pot_res.status_code == 200, pot_res.text
+        pot_case = pot_res.json()
+        assert pot_case["crop_type"] == "Potato", f"Expected Potato, got {pot_case['crop_type']}"
+        assert pot_case["possible_causes"]
+        assert "POT" in pot_case["possible_causes"][0]["citations"][0]["doc_id"]
+
+        # (b) Potato upload with stale crop_type="Tomato" + farmer note mentioning potato -> override to Potato
+        with open(potato_img, "rb") as pf:
+            ov_res = client.post(
+                "/api/v1/cases",
+                headers=farmer_hdrs,
+                files={"image": ("leaf_upload.jpg", pf, "image/jpeg")},
+                data={
+                    "crop_type": "Tomato",
+                    "farmer_notes": "My potato leaves have late blight dark water-soaked patches.",
+                    "language": "en",
+                },
+            )
+        assert ov_res.status_code == 200, ov_res.text
+        ov_case = ov_res.json()
+        assert ov_case["crop_type"] == "Potato", f"Expected Potato override, got {ov_case['crop_type']}"
+        assert "POT" in ov_case["possible_causes"][0]["citations"][0]["doc_id"]
+
+        # (c) Wheat and Grape auto-detection with crop_type="Auto"
+        with open(wheat_img, "rb") as wf:
+            wht_res = client.post(
+                "/api/v1/cases",
+                headers=farmer_hdrs,
+                files={"image": ("wheat_rust_clear.jpg", wf, "image/jpeg")},
+                data={"crop_type": "Auto", "language": "en"},
+            )
+        assert wht_res.status_code == 200, wht_res.text
+        assert wht_res.json()["crop_type"] == "Wheat"
+        assert "WHT" in wht_res.json()["possible_causes"][0]["citations"][0]["doc_id"]
+
+        with open(grape_img, "rb") as gf:
+            grp_res = client.post(
+                "/api/v1/cases",
+                headers=farmer_hdrs,
+                files={"image": ("grape_mildew_clear.jpg", gf, "image/jpeg")},
+                data={"crop_type": "Auto", "language": "en"},
+            )
+        assert grp_res.status_code == 200, grp_res.text
+        assert grp_res.json()["crop_type"] == "Grape"
+        assert "GRP" in grp_res.json()["possible_causes"][0]["citations"][0]["doc_id"]

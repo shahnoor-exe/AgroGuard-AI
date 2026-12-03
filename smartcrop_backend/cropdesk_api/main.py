@@ -203,7 +203,7 @@ async def submit_case(
     image: Optional[UploadFile] = File(None),
     video: Optional[UploadFile] = File(None),
     audio: Optional[UploadFile] = File(None),
-    crop_type: Optional[str] = Form("Tomato"),
+    crop_type: Optional[str] = Form("Auto"),
     crop_age_days: Optional[int] = Form(None),
     growth_stage: Optional[str] = Form(None),
     observed_weather: Optional[str] = Form(None),

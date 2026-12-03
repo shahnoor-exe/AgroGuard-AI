@@ -63,12 +63,12 @@ export default function App() {
   const [districtEdited, setDistrictEdited] = useState(false);
   const [notesEdited, setNotesEdited] = useState(false);
   const [intakeForm, setIntakeForm] = useState({
-    crop_type: 'Tomato',
+    crop_type: 'Auto',
     crop_age_days: '45',
     growth_stage: '',
-    observed_weather: t('en', 'defaultWeather'),
+    observed_weather: '',
     district: t('en', 'defaultDistrict'),
-    farmer_notes: t('en', 'defaultNotes'),
+    farmer_notes: '',
   });
   const [submittingCase, setSubmittingCase] = useState(false);
   const [intakeError, setIntakeError] = useState('');
@@ -133,9 +133,7 @@ export default function App() {
   useEffect(() => {
     setIntakeForm((prev) => ({
       ...prev,
-      observed_weather: weatherEdited ? prev.observed_weather : t(lang, 'defaultWeather'),
       district: districtEdited ? prev.district : t(lang, 'defaultDistrict'),
-      farmer_notes: notesEdited ? prev.farmer_notes : t(lang, 'defaultNotes'),
     }));
     if (!followupEdited) setFollowupNotes(t(lang, 'followupDefault'));
     if (!refQueryEdited) setRefQuery(t(lang, 'defaultRefQuery'));
@@ -682,6 +680,7 @@ export default function App() {
                     value={intakeForm.crop_type}
                     onChange={(e) => setIntakeForm({ ...intakeForm, crop_type: e.target.value })}
                   >
+                    <option value="Auto">{t(lang, 'cropAuto')}</option>
                     <option value="Tomato">{t(lang, 'cropTomato')}</option>
                     <option value="Potato">{t(lang, 'cropPotato')}</option>
                     <option value="Rice">{t(lang, 'cropRice')}</option>
@@ -706,6 +705,7 @@ export default function App() {
                 <label className="field-label">{t(lang, 'recentWeather')}</label>
                 <input
                   data-testid="intake-weather-input"
+                  placeholder={t(lang, 'weatherPlaceholder')}
                   value={intakeForm.observed_weather}
                   onChange={(e) => {
                     setWeatherEdited(true);
@@ -728,6 +728,7 @@ export default function App() {
                 <textarea
                   rows={2}
                   data-testid="intake-notes-input"
+                  placeholder={t(lang, 'notesPlaceholder')}
                   value={intakeForm.farmer_notes}
                   onChange={(e) => {
                     setNotesEdited(true);
@@ -740,9 +741,28 @@ export default function App() {
                   {intakeError}
                 </div>
               )}
-              <button className="btn btn-primary" type="submit" disabled={submittingCase} data-testid="submit-case-btn">
-                {submittingCase ? t(lang, 'analyzingBtn') : t(lang, 'generateCaseBtn')}
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+                <button className="btn btn-primary" type="submit" disabled={submittingCase} data-testid="submit-case-btn">
+                  {submittingCase ? t(lang, 'analyzingBtn') : t(lang, 'generateCaseBtn')}
+                </button>
+                <button
+                  className="btn btn-outline"
+                  type="button"
+                  data-testid="fill-demo-btn"
+                  onClick={() => {
+                    setWeatherEdited(false);
+                    setNotesEdited(false);
+                    setIntakeForm((prev) => ({
+                      ...prev,
+                      crop_type: 'Tomato',
+                      observed_weather: t(lang, 'defaultWeather'),
+                      farmer_notes: t(lang, 'defaultNotes'),
+                    }));
+                  }}
+                >
+                  {t(lang, 'fillDemoBtn')}
+                </button>
+              </div>
             </div>
           </form>
         )}
